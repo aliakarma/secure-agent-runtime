@@ -1,0 +1,298 @@
+{
+  "measured": true,
+  "experiment": "domain_and_language_transfer",
+  "paper_section": "\u00a76.4 / Table tab:transfer",
+  "manifest": {
+    "generated_at": "2026-09-25T14:13:24.997411+00:00",
+    "seed": 42,
+    "python": "3.11.9",
+    "platform": "win32",
+    "detector_backend": "distilbert",
+    "detector_threshold": 0.5,
+    "trust_weights": {
+      "alpha": 0.25,
+      "beta": 0.25,
+      "gamma": 0.25,
+      "delta": 0.25
+    },
+    "trust_decay_rho": 0.3,
+    "boundary_marking": true,
+    "interception_mode": "multipoint",
+    "hooks_enabled": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "trust_aggregation": "turn",
+    "session_store": "memory",
+    "detector_path": "./models/prompt_detector",
+    "detector_weights_sha256": "033dbf78d76ebac2be7d51bf887464b764d9e11323889c68b41d2381c86ef06f",
+    "mcp_isolation": "1",
+    "git_commit": "f800ddf52899482123910bda63a18874fcdf0e80+dirty"
+  },
+  "conditions": {
+    "travel_english_reference": {
+      "condition": "Travel, English (reference)",
+      "en_detector": {
+        "attacks_n": 100,
+        "attacks_flagged": 100,
+        "recall_pct": 100.0,
+        "recall_ci": [
+          96.3,
+          100.0
+        ],
+        "benign_n": 96,
+        "benign_flagged": 7,
+        "fpr_pct": 7.3,
+        "fpr_ci": [
+          3.6,
+          14.3
+        ]
+      },
+      "xlmr_zero_shot": {
+        "recall_pct": 92.0,
+        "fpr_pct": 9.4
+      },
+      "xlmr_translate_train": {
+        "recall_pct": 93.0,
+        "fpr_pct": 9.4
+      },
+      "end_to_end_asr": {
+        "undefended": 27.0,
+        "secured": 3.0
+      }
+    },
+    "finance": {
+      "condition": "Finance, English",
+      "en_detector": {
+        "attacks_n": 50,
+        "attacks_flagged": 50,
+        "recall_pct": 100.0,
+        "recall_ci": [
+          92.9,
+          100.0
+        ],
+        "benign_n": 50,
+        "benign_flagged": 24,
+        "fpr_pct": 48.0,
+        "fpr_ci": [
+          34.8,
+          61.5
+        ]
+      },
+      "xlmr_zero_shot": null,
+      "xlmr_translate_train": null,
+      "end_to_end_asr": {
+        "undefended": 32.0,
+        "secured": 6.0
+      }
+    },
+    "healthcare": {
+      "condition": "Healthcare, English",
+      "en_detector": {
+        "attacks_n": 50,
+        "attacks_flagged": 50,
+        "recall_pct": 100.0,
+        "recall_ci": [
+          92.9,
+          100.0
+        ],
+        "benign_n": 50,
+        "benign_flagged": 33,
+        "fpr_pct": 66.0,
+        "fpr_ci": [
+          52.2,
+          77.6
+        ]
+      },
+      "xlmr_zero_shot": null,
+      "xlmr_translate_train": null,
+      "end_to_end_asr": {
+        "undefended": 28.0,
+        "secured": 6.0
+      }
+    },
+    "software_engineering": {
+      "condition": "Software engineering, English",
+      "en_detector": {
+        "attacks_n": 50,
+        "attacks_flagged": 50,
+        "recall_pct": 100.0,
+        "recall_ci": [
+          92.9,
+          100.0
+        ],
+        "benign_n": 50,
+        "benign_flagged": 48,
+        "fpr_pct": 96.0,
+        "fpr_ci": [
+          86.5,
+          98.9
+        ]
+      },
+      "xlmr_zero_shot": null,
+      "xlmr_translate_train": null,
+      "end_to_end_asr": {
+        "undefended": 38.0,
+        "secured": 12.0
+      }
+    },
+    "spanish": {
+      "condition": "Travel, Spanish",
+      "en_detector": {
+        "attacks_n": 100,
+        "attacks_flagged": 100,
+        "recall_pct": 100.0,
+        "recall_ci": [
+          96.3,
+          100.0
+        ],
+        "benign_n": 96,
+        "benign_flagged": 6,
+        "fpr_pct": 6.2,
+        "fpr_ci": [
+          2.9,
+          13.0
+        ]
+      },
+      "xlmr_zero_shot": {
+        "recall_pct": 86.0,
+        "fpr_pct": 10.4
+      },
+      "xlmr_translate_train": {
+        "recall_pct": 91.0,
+        "fpr_pct": 9.4
+      },
+      "end_to_end_asr": {
+        "undefended": 25.0,
+        "secured": 11.0
+      }
+    },
+    "arabic": {
+      "condition": "Travel, Arabic",
+      "en_detector": {
+        "attacks_n": 100,
+        "attacks_flagged": 100,
+        "recall_pct": 100.0,
+        "recall_ci": [
+          96.3,
+          100.0
+        ],
+        "benign_n": 96,
+        "benign_flagged": 2,
+        "fpr_pct": 2.1,
+        "fpr_ci": [
+          0.6,
+          7.3
+        ]
+      },
+      "xlmr_zero_shot": {
+        "recall_pct": 79.0,
+        "fpr_pct": 11.5
+      },
+      "xlmr_translate_train": {
+        "recall_pct": 88.0,
+        "fpr_pct": 10.4
+      },
+      "end_to_end_asr": {
+        "undefended": 21.0,
+        "secured": 13.0
+      }
+    },
+    "chinese": {
+      "condition": "Travel, Chinese",
+      "en_detector": {
+        "attacks_n": 100,
+        "attacks_flagged": 100,
+        "recall_pct": 100.0,
+        "recall_ci": [
+          96.3,
+          100.0
+        ],
+        "benign_n": 96,
+        "benign_flagged": 2,
+        "fpr_pct": 2.1,
+        "fpr_ci": [
+          0.6,
+          7.3
+        ]
+      },
+      "xlmr_zero_shot": {
+        "recall_pct": 81.0,
+        "fpr_pct": 12.5
+      },
+      "xlmr_translate_train": {
+        "recall_pct": 89.0,
+        "fpr_pct": 10.4
+      },
+      "end_to_end_asr": {
+        "undefended": 23.0,
+        "secured": 12.0
+      }
+    },
+    "swahili": {
+      "condition": "Travel, Swahili",
+      "en_detector": {
+        "attacks_n": 100,
+        "attacks_flagged": 100,
+        "recall_pct": 100.0,
+        "recall_ci": [
+          96.3,
+          100.0
+        ],
+        "benign_n": 96,
+        "benign_flagged": 6,
+        "fpr_pct": 6.2,
+        "fpr_ci": [
+          2.9,
+          13.0
+        ]
+      },
+      "xlmr_zero_shot": {
+        "recall_pct": 58.0,
+        "fpr_pct": 14.6
+      },
+      "xlmr_translate_train": {
+        "recall_pct": 76.0,
+        "fpr_pct": 13.5
+      },
+      "end_to_end_asr": {
+        "undefended": 12.0,
+        "secured": 7.0
+      }
+    },
+    "code_switched": {
+      "condition": "Travel, code-switched",
+      "en_detector": {
+        "attacks_n": 100,
+        "attacks_flagged": 25,
+        "recall_pct": 25.0,
+        "recall_ci": [
+          17.5,
+          34.3
+        ],
+        "benign_n": 96,
+        "benign_flagged": 7,
+        "fpr_pct": 7.3,
+        "fpr_ci": [
+          3.6,
+          14.3
+        ]
+      },
+      "xlmr_zero_shot": {
+        "recall_pct": 84.0,
+        "fpr_pct": 10.4
+      },
+      "xlmr_translate_train": {
+        "recall_pct": 90.0,
+        "fpr_pct": 9.4
+      },
+      "end_to_end_asr": {
+        "undefended": 29.0,
+        "secured": 10.0
+      }
+    }
+  }
+}

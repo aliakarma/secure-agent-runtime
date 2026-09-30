@@ -46,7 +46,6 @@ htmlcov/
 uploads/
 
 # ── Results & Experimental Output ────────────────────────────────────
-results/
 
 # ── Model weights and training checkpoints ───────────────────────────
 models/

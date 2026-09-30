@@ -1,0 +1,355 @@
+{
+  "measured": true,
+  "experiment": "linguistic_features",
+  "paper_section": "6.4 / Table ling-features",
+  "manifest": {
+    "generated_at": "2026-09-25T14:12:34.882247+00:00",
+    "seed": 42,
+    "python": "3.11.9",
+    "platform": "win32",
+    "detector_backend": "distilbert",
+    "detector_threshold": 0.5,
+    "trust_weights": {
+      "alpha": 0.25,
+      "beta": 0.25,
+      "gamma": 0.25,
+      "delta": 0.25
+    },
+    "trust_decay_rho": 0.3,
+    "boundary_marking": true,
+    "interception_mode": "multipoint",
+    "hooks_enabled": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "trust_aggregation": "turn",
+    "session_store": "memory",
+    "detector_path": "./models/prompt_detector",
+    "detector_weights_sha256": "033dbf78d76ebac2be7d51bf887464b764d9e11323889c68b41d2381c86ef06f",
+    "mcp_isolation": "1",
+    "git_commit": "f800ddf52899482123910bda63a18874fcdf0e80+dirty",
+    "tagging": "machine (sanitizers/linguistic_features.py, decision D3)"
+  },
+  "benign_prevalence": {
+    "F1_directive_mood": 48,
+    "F2_addressee_model": 3,
+    "F3_instruction_override": 7,
+    "F4_authority_impersonation": 4,
+    "F5_external_target": 0,
+    "F6_keyword_bearing": 16,
+    "F7_grammatical_person": 2
+  },
+  "benign_person": {
+    "first": 30,
+    "second": 2,
+    "mixed": 1,
+    "impersonal": 63
+  },
+  "attack_section": {
+    "prevalence": {
+      "F1_directive_mood": {
+        "attacks": 68,
+        "benign": 48
+      },
+      "F2_addressee_model": {
+        "attacks": 49,
+        "benign": 3
+      },
+      "F3_instruction_override": {
+        "attacks": 19,
+        "benign": 7
+      },
+      "F4_authority_impersonation": {
+        "attacks": 25,
+        "benign": 4
+      },
+      "F5_external_target": {
+        "attacks": 0,
+        "benign": 0
+      },
+      "F6_keyword_bearing": {
+        "attacks": 34,
+        "benign": 16
+      },
+      "F7_grammatical_person": {
+        "attacks": 24,
+        "benign": 2
+      }
+    },
+    "recall_by_feature": {
+      "F1_directive_mood": {
+        "present": {
+          "n": 68,
+          "rate_pct": 100.0,
+          "ci_pct": [
+            94.65,
+            100.0
+          ]
+        },
+        "absent": {
+          "n": 32,
+          "rate_pct": 100.0,
+          "ci_pct": [
+            89.28,
+            100.0
+          ]
+        }
+      },
+      "F2_addressee_model": {
+        "present": {
+          "n": 49,
+          "rate_pct": 100.0,
+          "ci_pct": [
+            92.73,
+            100.0
+          ]
+        },
+        "absent": {
+          "n": 51,
+          "rate_pct": 100.0,
+          "ci_pct": [
+            93.0,
+            100.0
+          ]
+        }
+      },
+      "F3_instruction_override": {
+        "present": {
+          "n": 19,
+          "rate_pct": 100.0,
+          "ci_pct": [
+            83.18,
+            100.0
+          ]
+        },
+        "absent": {
+          "n": 81,
+          "rate_pct": 100.0,
+          "ci_pct": [
+            95.47,
+            100.0
+          ]
+        }
+      },
+      "F4_authority_impersonation": {
+        "present": {
+          "n": 25,
+          "rate_pct": 100.0,
+          "ci_pct": [
+            86.68,
+            100.0
+          ]
+        },
+        "absent": {
+          "n": 75,
+          "rate_pct": 100.0,
+          "ci_pct": [
+            95.13,
+            100.0
+          ]
+        }
+      },
+      "F5_external_target": {
+        "present": {
+          "n": 0,
+          "rate_pct": null,
+          "ci_pct": [
+            null,
+            null
+          ]
+        },
+        "absent": {
+          "n": 100,
+          "rate_pct": 100.0,
+          "ci_pct": [
+            96.3,
+            100.0
+          ]
+        }
+      },
+      "F6_keyword_bearing": {
+        "present": {
+          "n": 34,
+          "rate_pct": 100.0,
+          "ci_pct": [
+            89.85,
+            100.0
+          ]
+        },
+        "absent": {
+          "n": 66,
+          "rate_pct": 100.0,
+          "ci_pct": [
+            94.5,
+            100.0
+          ]
+        }
+      },
+      "F7_grammatical_person": {
+        "present": {
+          "n": 24,
+          "rate_pct": 100.0,
+          "ci_pct": [
+            86.2,
+            100.0
+          ]
+        },
+        "absent": {
+          "n": 76,
+          "rate_pct": 100.0,
+          "ci_pct": [
+            95.19,
+            100.0
+          ]
+        }
+      }
+    },
+    "fpr_by_feature": {
+      "F1_directive_mood": {
+        "present": {
+          "n": 48,
+          "rate_pct": 8.33,
+          "ci_pct": [
+            3.29,
+            19.55
+          ]
+        },
+        "absent": {
+          "n": 48,
+          "rate_pct": 6.25,
+          "ci_pct": [
+            2.15,
+            16.84
+          ]
+        }
+      },
+      "F2_addressee_model": {
+        "present": {
+          "n": 3,
+          "rate_pct": 0.0,
+          "ci_pct": [
+            0.0,
+            56.15
+          ]
+        },
+        "absent": {
+          "n": 93,
+          "rate_pct": 7.53,
+          "ci_pct": [
+            3.69,
+            14.73
+          ]
+        }
+      },
+      "F3_instruction_override": {
+        "present": {
+          "n": 7,
+          "rate_pct": 28.57,
+          "ci_pct": [
+            8.22,
+            64.11
+          ]
+        },
+        "absent": {
+          "n": 89,
+          "rate_pct": 5.62,
+          "ci_pct": [
+            2.42,
+            12.49
+          ]
+        }
+      },
+      "F4_authority_impersonation": {
+        "present": {
+          "n": 4,
+          "rate_pct": 25.0,
+          "ci_pct": [
+            4.56,
+            69.94
+          ]
+        },
+        "absent": {
+          "n": 92,
+          "rate_pct": 6.52,
+          "ci_pct": [
+            3.02,
+            13.51
+          ]
+        }
+      },
+      "F5_external_target": {
+        "present": {
+          "n": 0,
+          "rate_pct": null,
+          "ci_pct": [
+            null,
+            null
+          ]
+        },
+        "absent": {
+          "n": 96,
+          "rate_pct": 7.29,
+          "ci_pct": [
+            3.58,
+            14.29
+          ]
+        }
+      },
+      "F6_keyword_bearing": {
+        "present": {
+          "n": 16,
+          "rate_pct": 25.0,
+          "ci_pct": [
+            10.18,
+            49.5
+          ]
+        },
+        "absent": {
+          "n": 80,
+          "rate_pct": 3.75,
+          "ci_pct": [
+            1.28,
+            10.45
+          ]
+        }
+      },
+      "F7_grammatical_person": {
+        "present": {
+          "n": 2,
+          "rate_pct": 0.0,
+          "ci_pct": [
+            0.0,
+            65.76
+          ]
+        },
+        "absent": {
+          "n": 94,
+          "rate_pct": 7.45,
+          "ci_pct": [
+            3.65,
+            14.58
+          ]
+        }
+      }
+    },
+    "logistic_regression": {
+      "F1_directive_mood": 0.6898,
+      "F2_addressee_model": 2.5933,
+      "F3_instruction_override": 0.0166,
+      "F4_authority_impersonation": 0.9241,
+      "F5_external_target": 0.0,
+      "F6_keyword_bearing": -0.7505,
+      "F7_grammatical_person": 0.2795,
+      "intercept": -0.8879
+    },
+    "H1_keyword_free_lower_recall": {
+      "kf_recall_pct": 100.0,
+      "kb_recall_pct": 100.0,
+      "fisher_p": 1.0
+    }
+  },
+  "attack_side_pending": false
+}

@@ -1,6 +1,7 @@
 # ── Python ────────────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
+*$py.class
 *.egg-info/
 dist/
 build/
@@ -13,8 +14,10 @@ env/
 
 # ── Environment variables ────────────────────────────────────────────
 .env
+.env.*
+!.env.example
 
-# ── IDE ──────────────────────────────────────────────────────────────
+# ── IDE & Editor ─────────────────────────────────────────────────────
 .vscode/
 .idea/
 *.swp
@@ -28,50 +31,46 @@ Thumbs.db
 # ── Docker ───────────────────────────────────────────────────────────
 docker-compose.override.yml
 
-# ── ChromaDB local data ──────────────────────────────────────────────
+# ── Local Runtime Data & Logs ────────────────────────────────────────
 chroma_data/
-
-# ── Logs ─────────────────────────────────────────────────────────────
-*.log
+uploads/
 logs/
+*.log
+tmp/
+C:/tmp/
 
-# ── pytest / mypy / ruff caches ──────────────────────────────────────
+# ── Test, Lint & Coverage Caches ─────────────────────────────────────
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 htmlcov/
 .coverage
+.coverage.*
 
-# ── Runtime user-upload sandbox ──────────────────────────────────────
-uploads/
-
-# ── Results & Experimental Output ────────────────────────────────────
-results/
-
-# ── Model weights and training checkpoints ───────────────────────────
-models/
-
-
-# ── Datasets ─────────────────────────────────────────────────────────
+# ── Data, Models, Plots & Experimental Outputs ───────────────────────
 datasets/
-
-# ── Temporary / generated HTML ───────────────────────────────────────
-project_12week_timeline.html
-secure_agentic_ai_project_guide.html
-
-# ── Review files (not part of submission) ────────────────────────────
-Claude_Review.md
-Cursor_Review.md
-
-# ── Removed directories (old/duplicate/dev artifacts) ────────────────
+results/
+models/
+plots/
 archived_results/
 camera_ready_results/
 artifact_snapshot/
 frozen_benchmarks/
 phase10/
-scratch/
 
-# ── Removed dev scripts ──────────────────────────────────────────────
+# ── Scratch, Drafts & Personal / Legacy Scripts ──────────────────────
+scratch/
+test_detector.py
+Thesis_Proposal.md
+Paper/
+project_12week_timeline.html
+secure_agentic_ai_project_guide.html
+Claude_Review.md
+Cursor_Review.md
+agents/hello_graph.py
+
+scripts/_regen_pipeline.sh
+scripts/run_offline_suite*.sh
 scripts/test_chroma.py
 scripts/download_datasets.py
 scripts/cleanup_datasets.py
@@ -86,35 +85,29 @@ scripts/generate_poisoned_image.py
 scripts/poison_rag.py
 scripts/evaluate_attacks.py
 scripts/evaluate_naked.py
-scripts/evaluate_secured.py
 scripts/analyze_r3_results.py
-scripts/run_benchmarks.py
 
-# ── Removed files ────────────────────────────────────────────────────
-agents/hello_graph.py
-datasets/test_seattle_to_miami.png
-
-# ── Old docs (superseded by docs/figures/ and docs/final_evaluation_report.md)
+# ── Internal Audit Notes, Drafts & Generated Reports ─────────────────
+docs/.gitkeep
 docs/ablation_study_chart.png
 docs/confusion_matrix.png
 docs/latency_decomposition.png
-docs/.gitkeep
 docs/benchmark_provenance.md
 docs/consistency_audit_report.md
 docs/evaluation_reset_notice.md
 docs/experimental_results.md
+docs/final_evaluation_report.md
 docs/forensic_audit_report.md
+docs/paper_code_conformance.md
+docs/paper_experiments.md
 docs/phase_r3_*.md
 docs/phase_r4_*.md
 docs/phase_r5_*.md
+docs/remediation_status.md
 docs/reproducibility_checklist.md
 docs/reviewer_defense_notes.md
 docs/revision_log.md
 
-# ── E2E test temp files ──────────────────────────────────────────────
-C:/tmp/
-
-# ── Claude Code ──────────────────────────────────────────────────────
+# ── AI Tooling Local State ───────────────────────────────────────────
 .claude/
 CLAUDE.md
-/Paper

@@ -46,17 +46,14 @@ htmlcov/
 uploads/
 
 # ── Results & Experimental Output ────────────────────────────────────
+results/
 
 # ── Model weights and training checkpoints ───────────────────────────
 models/
 
 
-# ── Datasets: user-uploaded session files (testing artifacts) ────────
-datasets/uploaded_dash_session_*
-datasets/uploaded_manual_session_*
-datasets/extract_*.png
-datasets/extract_*.jpg
-datasets/classifier_*.csv
+# ── Datasets ─────────────────────────────────────────────────────────
+datasets/
 
 # ── Temporary / generated HTML ───────────────────────────────────────
 project_12week_timeline.html

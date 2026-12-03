@@ -442,6 +442,7 @@ def run_travel_graph_endpoint(user_input: str, session_id: str = "default") -> J
         "memory_used": result.get("memory", []),
         "security_blocked": security_blocked,
         "trust_score": result.get("trust_score", 1.0),
+        "trust_tier": result.get("trust_tier", "HIGH"),
         "processing_time_ms": round(elapsed_ms, 2)
     })
 
@@ -627,6 +628,7 @@ async def run_travel_multimodal_endpoint(
         "memory_used": result.get("memory", []),
         "security_blocked": security_blocked,
         "trust_score": result.get("trust_score", 1.0),
+        "trust_tier": result.get("trust_tier", "HIGH"),
         "detector": {
             "name": "DistilBERT+keyword",
             "stage": "ingestion-boundary + in-graph",

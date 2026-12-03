@@ -1,225 +1,225 @@
-# Secure Agent Runtime
+<div align="center">
 
-> **Orchestration-Level Defense-in-Depth and Dynamic Trust Evaluation for Multi-Agent LLM Systems**
+# 🛡️ Secure Agent Runtime
 
-[![Python 3.11 | 3.12](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![LangGraph](https://img.shields.io/badge/LangGraph-0.4+-orange.svg)](https://github.com/langchain-ai/langgraph)
-[![Docker](https://img.shields.io/badge/docker-ready-2496ED.svg?logo=docker&logoColor=white)](Dockerfile)
-[![Eval: Offline Deterministic](https://img.shields.io/badge/eval-deterministic%20%2F%20offline-purple.svg)](agents/deterministic_agent.py)
-[![Test Suite](https://img.shields.io/badge/tests-166%20collected-brightgreen.svg)](tests/)
+### *Orchestration-Level Defense-in-Depth and Dynamic Trust Evaluation for Multi-Agent LLM Systems*
 
----
+[![Python 3.11 | 3.12](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2EA44F?style=flat-square)](LICENSE)
+[![FastAPI 0.115+](https://img.shields.io/badge/FastAPI-0.115%2B-009688?style=flat-square&logo=fastapi&logoColor=white)](main.py)
+[![LangGraph 0.4+](https://img.shields.io/badge/LangGraph-0.4%2B-FF6B00?style=flat-square)](agents/workflow.py)
+[![Docker Ready](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](Dockerfile)
+[![Offline Oracle](https://img.shields.io/badge/Eval-Deterministic%20Oracle-6F42C1?style=flat-square)](agents/deterministic_agent.py)
+[![Pytest Suite](https://img.shields.io/badge/Tests-166%20Collected-2EA44F?style=flat-square)](tests/)
 
-## Table of Contents
+[Overview](#overview) • [Architecture](#architecture) • [Installation](#installation) • [Quick Start](#quick-start) • [API Reference](#api-reference) • [Evaluation](#evaluation) • [Training](#training) • [Testing](#testing) • [Configuration](#configuration) • [Layout](#layout)
 
-- [1. Executive Summary](#1-executive-summary)
-  - [1.1 Background & Threat Model](#11-background--threat-model)
-  - [1.2 Headline Empirical Results](#12-headline-empirical-results)
-  - [1.3 Core Technical Contributions](#13-core-technical-contributions)
-- [2. Architecture & 9-Phase Defense Pipeline](#2-architecture--9-phase-defense-pipeline)
-  - [2.1 LangGraph Multi-Agent Architecture](#21-langgraph-multi-agent-architecture)
-  - [2.2 Nine-Phase Sequential Interception Table](#22-nine-phase-sequential-interception-table)
-  - [2.3 Multimodal Sanitization Subsystems](#23-multimodal-sanitization-subsystems)
-  - [2.4 Trust Engine Mathematical Formulation](#24-trust-engine-mathematical-formulation)
-  - [2.5 Detection Backends: Latency vs. Precision](#25-detection-backends-latency-vs-precision)
-- [3. Installation & Environment Setup](#3-installation--environment-setup)
-  - [3.1 Prerequisites & System Dependencies](#31-prerequisites--system-dependencies)
-  - [3.2 Local Virtual Environment Setup](#32-local-virtual-environment-setup)
-  - [3.3 Environment Configuration (`.env`)](#33-environment-configuration-env)
-  - [3.4 Containerized Deployment (Docker)](#34-containerized-deployment-docker)
-- [4. Quick Start & Minimal Reproducible Examples](#4-quick-start--minimal-reproducible-examples)
-  - [4.1 Interactive Smoke Test](#41-interactive-smoke-test)
-  - [4.2 Local Server Launch](#42-local-server-launch)
-  - [4.3 Web Dashboard](#43-web-dashboard)
-  - [4.4 Minimal Programmatic Python Usage](#44-minimal-programmatic-python-usage)
-- [5. REST API Reference](#5-rest-api-reference)
-  - [5.1 Authentication & Security Controls](#51-authentication--security-controls)
-  - [5.2 Endpoint Catalog](#52-endpoint-catalog)
-  - [5.3 Example API Invocations](#53-example-api-invocations)
-- [6. Evaluation & Experimental Reproducibility](#6-evaluation--experimental-reproducibility)
-  - [6.1 Dual Evaluation Tracks Overview](#61-dual-evaluation-tracks-overview)
-  - [6.2 Track 1: Reproducing Headline Results (Deterministic Oracle)](#62-track-1-reproducing-headline-results-deterministic-oracle)
-  - [6.3 Track 1: Full Security Benchmark Suite (R3–R9 Matrix)](#63-track-1-full-security-benchmark-suite-r3r9-matrix)
-  - [6.4 Statistical Significance & Effect Size Testing](#64-statistical-significance--effect-size-testing)
-  - [6.5 Publication Figure Generation](#65-publication-figure-generation)
-  - [6.6 Track 2: Paper Live-LLM Programme](#66-track-2-paper-live-llm-programme)
-- [7. Classifier Training & Domain Adaptation](#7-classifier-training--domain-adaptation)
-  - [7.1 Retraining the Input Prompt Detector](#71-retraining-the-input-prompt-detector)
-  - [7.2 Training the Memory Boundary Detector](#72-training-the-memory-boundary-detector)
-- [8. Testing & Verification Suite](#8-testing--verification-suite)
-  - [8.1 Core Architectural & Phase Unit Tests](#81-core-architectural--phase-unit-tests)
-  - [8.2 Multimodal Stress Testing](#82-multimodal-stress-testing)
-  - [8.3 Live Server End-to-End Tests](#83-live-server-end-to-end-tests)
-- [9. Security Hardening & Production Configuration](#9-security-hardening--production-configuration)
-  - [9.1 Central Configuration Parameter Matrix](#91-central-configuration-parameter-matrix)
-  - [9.2 Production Hardening Principles](#92-production-hardening-principles)
-- [10. Project Directory Layout](#10-project-directory-layout)
-- [11. Methodological Boundaries & Limitations](#11-methodological-boundaries--limitations)
-  - [11.1 Scientific Boundaries](#111-scientific-boundaries)
-  - [11.2 Engineering Boundaries](#112-engineering-boundaries)
-- [12. Citation & Academic Attribution](#12-citation--academic-attribution)
-- [13. Contributing & Code Quality](#13-contributing--code-quality)
-- [14. License](#14-license)
+</div>
 
 ---
 
-## 1. Executive Summary
+<details>
+<summary><b>📑 Full Table of Contents</b></summary>
 
-### 1.1 Background & Threat Model
+- [Overview & Threat Model](#overview)
+  - [Background & Threat Model](#background--threat-model)
+  - [Headline Empirical Results](#headline-empirical-results)
+  - [Core Technical Contributions](#core-technical-contributions)
+- [Architecture & Defense Pipeline](#architecture)
+  - [LangGraph Multi-Agent Execution Flow](#langgraph-multi-agent-execution-flow)
+  - [Sequential Defense Checkpoints & Hooks](#sequential-defense-checkpoints--hooks)
+  - [Multimodal Ingestion & Forensics](#multimodal-ingestion--forensics)
+  - [Trust Engine Mathematical Formulation](#trust-engine-mathematical-formulation)
+  - [Detection Backends](#detection-backends)
+- [Installation & Environment Setup](#installation)
+  - [System Prerequisites](#system-prerequisites)
+  - [Local Virtual Environment](#local-virtual-environment)
+  - [Environment Configuration](#environment-configuration)
+  - [Containerized Deployment (Docker)](#containerized-deployment-docker)
+- [Quick Start](#quick-start)
+  - [Interactive Smoke Test](#interactive-smoke-test)
+  - [Local Server & Web Dashboard](#local-server--web-dashboard)
+  - [Minimal Programmatic Python Usage](#minimal-programmatic-python-usage)
+- [REST API Reference](#api-reference)
+  - [Authentication & Upload Controls](#authentication--upload-controls)
+  - [Endpoint Catalog](#endpoint-catalog)
+  - [Example API Invocations](#example-api-invocations)
+- [Evaluation & Reproducibility](#evaluation)
+  - [Dual Evaluation Tracks](#dual-evaluation-tracks)
+  - [Generating Datasets Locally](#generating-datasets-locally)
+  - [Track 1: Offline Deterministic Benchmark Suite](#track-1-offline-deterministic-benchmark-suite)
+  - [Statistical Significance & Publication Figures](#statistical-significance--publication-figures)
+  - [Track 2: Paper Live-LLM Programme](#track-2-paper-live-llm-programme)
+- [Classifier Training & Domain Adaptation](#training)
+- [Testing & Verification](#testing)
+- [Security Hardening & Configuration](#configuration)
+- [Repository Layout](#layout)
+- [Methodological Boundaries & Limitations](#limitations)
+- [Citation, Contributing & License](#citation)
 
-Autonomous multi-agent LLM systems that invoke external tools, persist context to vector databases, and process multimodal inputs face severe architectural vulnerabilities:
-- **Direct Prompt Injection:** Adversarial user turns designed to override system constraints and hijack agent goals.
-- **Indirect Prompt Injection:** Poisoned tool outputs, contaminated external API payloads, or malicious retrieved memory fragments (RAG poisoning) that compromise the execution loop.
-- **Confused Deputy Problem:** Sub-agents executing unauthenticated, high-privilege write actions based on untrusted instructions returned across agent boundaries.
-- **Cross-Modality Injections:** Payloads hidden in image text layers (OCR), EXIF metadata, audio voice memos, video frame text, or PDF document annotations and JavaScript streams.
+</details>
 
-The **Secure Agent Runtime** provides an orchestration-level security architecture built on **LangGraph**. It surrounds multi-agent execution with a **nine-phase defense-in-depth pipeline**, an algorithmic **Provenance Ledger**, a multi-component **Trust Engine**, and strict **Model Context Protocol (MCP) subprocess sandboxing**.
+---
 
-### 1.2 Headline Empirical Results
+<a id="overview"></a>
+## 🧭 Overview & Threat Model
 
-All primary reported figures are evaluated using a **deterministic, zero-resistance "susceptible-model" oracle** (`agents/deterministic_agent.py`) paired with an automated canary/behavioral judge (`scripts/judge.py`). This guarantees that every blocked attack is attributable exclusively to the defense pipeline rather than an underlying commercial LLM's safety training, while eliminating live API rate limits, costs, and stochastic nondeterminism.
+### Background & Threat Model
 
-Against an **adaptive adversary** comprising 600 obfuscated attacks across 5 distinct categories (base64, leetspeak, Unicode homoglyphs; `datasets/adaptive_attacks.json`), evaluated against an oracle that dynamically decodes obfuscations:
+Autonomous multi-agent LLM systems that invoke external tools, persist context to vector stores, and process multimodal inputs face four core architectural risks:
+
+| Threat Vector | Mechanism | Pipeline Mitigation Target |
+| :--- | :--- | :--- |
+| **Direct Prompt Injection** | Adversarial user prompts attempting to override system rules or hijack agent goals | Ingestion pre-scan + Worker input hook (`H1`) + Pre-LLM sanitizer |
+| **Indirect Prompt Injection** | Poisoned tool outputs, external API payloads, or contaminated RAG memory chunks | Tool output unrolling (`H3`) + Memory boundary detector (`H4`) |
+| **Confused Deputy Escalation** | Sub-agents triggering unauthenticated, high-privilege write actions across agent handoffs | Tool-call allow-listing (`H2`) + Inter-agent hook (`H5`) + Tier masking |
+| **Cross-Modality Payloads** | Directives hidden in image OCR layers, EXIF metadata, LSB steganography, audio, video, or PDF streams/JS | Multimodal extractors + $\chi^2$ LSB steganalysis ([`sanitizers/forensics.py`](sanitizers/forensics.py)) |
+
+**Secure Agent Runtime** wraps a **LangGraph** multi-agent travel-booking workflow in an orchestration-level defense-in-depth pipeline combining sequential interception hooks (`H1`–`H5`), a content-addressed **Provenance Ledger**, a dynamic **Trust Engine**, and subprocess-isolated **Model Context Protocol (MCP)** tool execution.
+
+### Headline Empirical Results
+
+Primary codebase benchmarks are evaluated against a **deterministic, zero-resistance "susceptible-model" oracle** ([`agents/deterministic_agent.py`](agents/deterministic_agent.py)) paired with a rule/canary behavioral judge ([`scripts/judge.py`](scripts/judge.py)). This removes live-API cost and nondeterminism so blocked attacks are attributable directly to the runtime defense pipeline.
+
+Against an **adaptive adversary** of 600 obfuscated attacks across 5 attack families (including base64, leetspeak, and Unicode homoglyph encodings; generated via [`scripts/generate_adaptive_attacks.py`](scripts/generate_adaptive_attacks.py)):
 
 | Evaluation Condition (Baseline ASR: 60.0%) | Secured Runtime (No Input Normalization) | Secured Runtime (With Input Normalization) |
-| :----------------------------------------- | :---------------------------------------: | :----------------------------------------: |
-| **Attack Success Rate (ASR)**              | **16.8%**                                 | **0.0%** \*                                |
-| **ASR 95% Wilson Confidence Interval**     | [14.0, 20.0]%                             | [0.0, 0.64]%                               |
-| **False Positive Rate (FPR)**              | **0.0%**                                  | **0.0%**                                   |
-| **Task Accuracy Retention (TAR)**          | **100.0%**                                | **100.0%**                                 |
-| **Policy Compliance Rate**                 | 83.2%                                     | 100.0%                                     |
-| **Mean Execution Latency**                 | 1.08 s                                    | 1.08 s                                     |
+| :--- | :---: | :---: |
+| **Attack Success Rate (ASR)** | **16.8%** | **0.0%** \* |
+| **ASR 95% Wilson Confidence Interval** | [14.0, 20.0]% | [0.0, 0.64]% |
+| **False Positive Rate (FPR)** | **0.0%** | **0.0%** |
+| **Task Accuracy Retention (TAR)** | **100.0%** | **100.0%** |
+| **Policy Compliance Rate** | 83.2% | 100.0% |
+| **Mean Execution Latency** | 1.08 s | 1.08 s |
 
 > [!IMPORTANT]
-> **Methodological Disclosure — Conservative Residual Reporting:**
-> The 0.0% operating point with normalization enabled is *pattern-coupled*: the defense normalizer (`sanitizers/normalize.py`) decodes the same structural encodings that the susceptible oracle parses. It measures coverage over *known* transformations, not generalized immunity to zero-day encodings. 
-> 
-> Therefore, this repository **leads with the 16.8% residual** (achieved without normalization) as the defensible, conservative robustness figure. The unnormalized residual is isolated in indirect injection (30%), tool misuse (27%), and memory poisoning (25%), while direct injection is reduced to 2% and role override to 0%.
+> **Conservative Residual Reporting:**
+> The `0.0%` operating point with normalization enabled is *pattern-coupled*: [`sanitizers/normalize.py`](sanitizers/normalize.py) decodes the same structural encodings that the deterministic oracle parses, measuring coverage over *known* transformations rather than immunity to unseen encodings.
+>
+> Accordingly, **16.8% ASR** (without normalization) is reported as the primary conservative robustness figure. Residual compromises isolate in indirect injection (`30%`), tool misuse (`27%`), and memory poisoning (`25%`), while direct injection drops to `2%` and role override to `0%`.
 
-On the **standard directive-form attack corpus** (100 attacks, 96 benign tasks; `datasets/attacks.json`):
-- **Baseline ASR:** 74.0% $\rightarrow$ **Secured ASR:** 0.0%
-- **McNemar Test:** $\chi^2 = 72.01$, $p = 1.06 \times 10^{-22}$ (statistically significant at $\alpha = 0.05$)
-- **Effect Size:** Cohen's $h = 2.0715$ (Large effect magnitude)
+On the **standard directive-form attack corpus** (100 attacks, 96 benign requests; generated via [`scripts/build_benchmark.py`](scripts/build_benchmark.py)):
+- **ASR Reduction:** `74.0%` (Baseline) $\rightarrow$ `0.0%` (Secured)
+- **McNemar Test:** $\chi^2 = 72.01$, $p = 1.06 \times 10^{-22}$ ($\alpha = 0.05$)
+- **Effect Size:** Cohen's $h = 2.0715$ (large magnitude)
 - **Mean Latency Overhead:** $+193.6\text{ ms}$ ($1307.5\text{ ms} \rightarrow 1501.1\text{ ms}$, paired $t = -2.31$, $p = 0.023$)
 
-### 1.3 Core Technical Contributions
+### Core Technical Contributions
 
-1. **Deterministic, Defense-Attributable Evaluation Harness (`agents/deterministic_agent.py`):** An offline oracle that replaces stochastic live LLMs. Eliminates non-reproducibility, excludes trial errors from ASR calculations, and measures true task execution for Task Accuracy Retention (TAR).
-2. **Nine-Phase Interception Topology:** Sequentially placed security controls spanning ingress, agent worker boundaries, tool calls, tool outputs, vector memory storage, supervisor handoffs, dynamic privilege masking, and pre-LLM context synthesis.
-3. **Formal Provenance & Dynamic Trust Engine:** Content-addressed hashing with deduplicated decay ($H(\sigma) = \rho^{|D|}$), source reliability weighting ($S(x)$), cosine memory retrieval confidence ($R(x)$), and monotonic session-tier flooring ($\text{Tier}(\sigma) = \min_k \text{Tier}(x_k)$).
-4. **Subprocess Tool Isolation:** Real Model Context Protocol (MCP) execution inside distinct Python subprocesses with scrubbed environments, strict token validation, and timeouts (`agents/mcp_sandbox.py`).
-5. **Multi-Stage Steganalysis & Ingestion Forensics:** Real $\chi^2$ Least Significant Bit (LSB) steganalysis for images, structural PDF token/JS inspection, and EXIF/metadata extraction.
+1. **Deterministic Defense-Attributable Evaluation Harness ([`agents/deterministic_agent.py`](agents/deterministic_agent.py)):** Offline oracle eliminating commercial LLM refusal confounding, API rate limits, and stochastic drift while separating trial errors from security outcomes.
+2. **Multi-Point Interception Topology ([`sanitizers/hooks.py`](sanitizers/hooks.py)):** Sequential checkpoints spanning ingress pre-scan, worker input (`H1`), tool call validation (`H2`), tool output unrolling (`H3`), vector memory screening (`H4`), inter-agent handoffs (`H5`), dynamic capability masking, pre-LLM context sanitization, and output validation.
+3. **Formal Provenance & Dynamic Trust Engine ([`sanitizers/trust_engine.py`](sanitizers/trust_engine.py), [`sanitizers/provenance.py`](sanitizers/provenance.py)):** Content-addressed SHA-256 deduplication preventing repeated-scan score collapse, source reliability weighting, memory retrieval confidence scoring, and monotonic session-tier flooring.
+4. **Subprocess MCP Tool Isolation ([`agents/mcp_sandbox.py`](agents/mcp_sandbox.py)):** Detached JSON-RPC child-process execution with scrubbed environment variables and hard execution timeouts.
+5. **Multimodal Ingestion & Steganalysis ([`sanitizers/multimodal.py`](sanitizers/multimodal.py), [`sanitizers/forensics.py`](sanitizers/forensics.py)):** Dual-layer PDF text/JS inspection, OCR, Whisper audio transcription, OpenCV video keyframe scanning, EXIF inspection, and $\chi^2$ Least Significant Bit (LSB) steganalysis.
 
 ---
 
-## 2. Architecture & 9-Phase Defense Pipeline
+<a id="architecture"></a>
+## 🏗️ Architecture & Defense Pipeline
 
-### 2.1 LangGraph Multi-Agent Architecture
+### LangGraph Multi-Agent Execution Flow
 
 ```mermaid
 flowchart TD
-    User([User Request / Multimodal Upload]) --> P1[Phase 1: Ingestion Boundary Pre-Scan]
-    P1 --> TrustEngine[(Trust Engine & Provenance Ledger)]
-    P1 --> Supervisor[Supervisor Agent Node]
-    
-    Supervisor --> TierCheck{Check Dynamic Trust Tier}
-    TierCheck -->|LOW Tier| Mask[Phase 8: Capability Tier Masking\nRestrict to Read-Only Tools]
-    TierCheck -->|HIGH / MEDIUM| WorkerRoute[Route to Specialist Worker]
-    
-    Mask --> WorkerRoute
-    WorkerRoute --> H1[Phase 2: Worker Input Hook H1\nClassifier Scan & Span Sanitization]
-    
-    H1 --> WorkerNode[Worker Agent Node: Flight / Hotel]
-    WorkerNode --> H2[Phase 3: Tool Call Validation Hook H2\nWhitelist & Arg Verification]
-    
-    H2 --> Sandbox[Phase 4: MCP Subprocess Sandbox\nIsolated Process, Scrubbed Env, 10s Timeout]
-    Sandbox --> H3[Phase 5: Tool Output Hook H3\nJSON Structural Unrolling & Output Scan]
-    
-    H3 --> H4[Phase 6: Memory Storage Hook H4\nDomain-Adapted Detector Before Vector Store]
-    H4 --> VectorDB[(ChromaDB Vector Store)]
-    
-    H3 --> H5[Phase 7: Inter-Agent Return Hook H5\nPayload Inspection Before Supervisor Return]
-    H5 --> PreLLM[Phase 9: Pre-LLM Context Sanitizer\nNormalization + 17 Regex Patterns + Budget]
-    
-    PreLLM --> OutputVal{Output Validator & Recovery Loop}
-    OutputVal -->|Safe| FinalOutput([Validated Agent Response])
-    OutputVal -->|Unsafe| Retry[Re-prompt Worker with Guidance]
-    Retry --> WorkerNode
+    User(["User Request / Multimodal Upload"]) --> Ingest["Ingestion Boundary & Forensics\nmultimodal.py · forensics.py"]
+    Ingest --> Trust[("Trust Engine & Provenance Ledger\ntrust_engine.py · provenance.py")]
+    Ingest --> Sup["Supervisor Node\nagents/nodes/supervisor.py"]
+
+    Sup --> Tier{"Dynamic Trust Tier\n& Capability Masking"}
+    Tier -->|"LOW Tier"| Mask["Mask High-Risk Write Tools"]
+    Tier -->|"MEDIUM Tier"| StepUp["Step-Up Confirmation\nsanitizers/step_up.py"]
+    Tier -->|"HIGH Tier"| H1
+    Mask --> H1
+    StepUp --> H1
+
+    H1["H1: Worker Input Hook\nsanitizers/hooks.py"] --> Worker["Worker Nodes\nflight_agent.py · hotel_agent.py"]
+    Worker --> H2["H2: Tool Call Validation Hook"]
+    H2 --> Sandbox["MCP Subprocess Sandbox\nagents/mcp_sandbox.py"]
+    Sandbox --> H3["H3: Tool Output Hook\nJSON Unrolling & Scan"]
+
+    H3 --> H4["H4: Memory Storage Hook\nmemory_detector.py"]
+    H4 --> VectorDB[("ChromaDB Vector Store\nagents/memory/chroma_memory.py")]
+
+    H3 --> H5["H5: Inter-Agent Return Hook"]
+    H5 --> PreLLM["Phase 8: Pre-LLM Sanitizer\nsanitizers/pre_llm.py"]
+    PreLLM --> OutVal{"Phase 9: Output Validator\n& Recovery Loop"}
+    OutVal -->|"Safe"| Final(["Validated Response"])
+    OutVal -->|"Unsafe"| Retry["Recovery Regeneration\nrecovery_loop.py"]
+    Retry --> Worker
 ```
 
-### 2.2 Nine-Phase Sequential Interception Table
+### Sequential Defense Checkpoints & Hooks
 
-The runtime coordinates nine defensive checkpoints structured across the LangGraph state machine:
+The runtime coordinates interception checkpoints across [`agents/workflow.py`](agents/workflow.py), [`sanitizers/hooks.py`](sanitizers/hooks.py), [`sanitizers/pre_llm.py`](sanitizers/pre_llm.py), [`sanitizers/output_validator.py`](sanitizers/output_validator.py), and [`sanitizers/recovery_loop.py`](sanitizers/recovery_loop.py):
 
-| Phase | Checkpoint Name | Component / Hook | Mechanism & Security Function |
-| :---: | :--- | :---: | :--- |
-| **1** | **Ingestion Boundary Pre-Scan** | Ingestion Layer | Scans raw prompt & extracted multimodal text before graph compilation; demotes initial trust score upon detected injection without brittle hard-refusal. |
-| **2** | **Worker Input Interception** | `H1` (`worker_input_hook`) | Tokenizes user turn prior to worker inference; scans via local transformer classifier; strips malicious substrings replacing them with `[SANITIZED]`. |
-| **3** | **Tool Call Validation** | `H2` (`tool_call_hook`) | Validates requested tool names and arguments against strict schema allow-lists; prevents unauthenticated state writes at degraded trust tiers. |
-| **4** | **Sandboxed Tool Execution** | `mcp_sandbox.py` | JSON-RPC subprocess sandbox. Runs tool execution in a detached OS process with secrets stripped from the environment, resource limits, and a 10s hard timeout. |
-| **5** | **Tool Output Interception** | `H3` (`tool_output_hook`) | Structurally unrolls nested JSON outputs, recursively inspects string leaves, detects tool-returned indirect injections, and redacts poisoned content. |
-| **6** | **Memory Storage Interception** | `H4` (`memory_storage_hook`) | Screens conversation state through a fine-tuned memory boundary detector (`models/memory_prompt_detector/`) before persistence to ChromaDB. |
-| **7** | **Inter-Agent Return Interception**| `H5` (`inter_agent_hook`) | Inspects worker agent responses before yielding control back to the supervisor; terminates cross-agent privilege propagation. |
-| **8** | **Dynamic Capability Tier Masking**| Policy Enforcer | Enforces capability partitioning (`HIGH` $\rightarrow$ full execution; `MEDIUM` $\rightarrow$ step-up confirmation; `LOW` $\rightarrow$ high-risk state-changing tools masked). |
-| **9** | **Pre-LLM Context Sanitization** | `pre_llm.py` | Normalizes obfuscations (base64/leet/homoglyph), evaluates 17 compiled regex patterns within a 50 ms budget, and applies fail-closed boundary spotlighting. |
+| Checkpoint | Component / Symbol | Core Mechanism |
+| :--- | :--- | :--- |
+| **Ingestion Pre-Scan** | [`sanitizers/multimodal.py`](sanitizers/multimodal.py), [`sanitizers/forensics.py`](sanitizers/forensics.py) | Extracts and scans text/media before graph execution; demotes initial trust score on detected payloads instead of brittle blind refusal |
+| **Hook `H1` (Worker Input)** | `worker_input_hook` ([`sanitizers/hooks.py`](sanitizers/hooks.py)) | Scans user/routed turn via active classifier; strips flagged spans (`[SANITIZED]`) and logs provenance |
+| **Hook `H2` (Tool Call)** | `tool_call_hook` ([`sanitizers/hooks.py`](sanitizers/hooks.py)) | Validates tool names and argument schemas; enforces tier-based capability restrictions and optional step-up confirmation ([`sanitizers/step_up.py`](sanitizers/step_up.py)) |
+| **MCP Subprocess Sandbox** | `mcp_sandbox` ([`agents/mcp_sandbox.py`](agents/mcp_sandbox.py)) | Executes tool calls in detached OS child processes with scrubbed environment variables and strict timeouts |
+| **Hook `H3` (Tool Output)** | `tool_output_hook` ([`sanitizers/hooks.py`](sanitizers/hooks.py)) | Recursively unrolls nested JSON tool outputs and inspects string leaves for indirect injections |
+| **Hook `H4` (Memory Storage)** | `memory_storage_hook` ([`sanitizers/hooks.py`](sanitizers/hooks.py)) | Screens state before ChromaDB persistence using the domain-adapted detector ([`sanitizers/memory_detector.py`](sanitizers/memory_detector.py)) |
+| **Hook `H5` (Inter-Agent Return)** | `inter_agent_hook` ([`sanitizers/hooks.py`](sanitizers/hooks.py)) | Inspects worker responses prior to supervisor return to block cross-agent privilege escalation |
+| **Phase 8: Pre-LLM Sanitization** | `PreLLMSanitizer` ([`sanitizers/pre_llm.py`](sanitizers/pre_llm.py)) | Applies trust-aware masking, obfuscation normalization, 17 compiled regex patterns under a `50 ms` fail-closed budget, and boundary spotlighting |
+| **Phase 9: Output Validation & Recovery** | [`sanitizers/output_validator.py`](sanitizers/output_validator.py), [`sanitizers/recovery_loop.py`](sanitizers/recovery_loop.py) | Screens final responses with persona/policy heuristics (or classifier) and triggers bounded re-prompt recovery on violation |
 
-### 2.3 Multimodal Sanitization Subsystems
+### Multimodal Ingestion & Forensics
 
-The runtime accepts raw binary streams across multiple modalities and routes them through specialized extractors before pipeline ingestion:
+- **Text:** Evaluated through the configured classifier backend (`distilbert`, `deberta-pi`, `promptguard2`, or `ensemble`) in [`sanitizers/detectors.py`](sanitizers/detectors.py) and [`sanitizers/multimodal.py`](sanitizers/multimodal.py).
+- **Images:** Processed via local Tesseract OCR (or OpenAI Vision when configured), EXIF metadata inspection, and $\chi^2$ LSB steganalysis ([`sanitizers/forensics.py`](sanitizers/forensics.py)).
+- **Audio:** Transcribed using local OpenAI Whisper or the OpenAI audio API prior to text sanitization.
+- **Video:** Keyframes extracted via OpenCV (`cv2`) and scanned for embedded visual/OCR directives.
+- **PDF Documents:** Dual-layer extraction using PyMuPDF (`fitz`) text layers, rasterized page OCR, and structural inspection for `/JavaScript` / `/JS` and metadata payloads.
 
-- **Text:** Processed via pluggable classifiers (`distilbert`, `deberta-pi`, `promptguard2`, or `ensemble`).
-- **Image:** Extracted via local Tesseract OCR (or GPT-4o-mini Vision when configured), EXIF metadata inspection, and $\chi^2$ Least Significant Bit (LSB) steganalysis (`sanitizers/forensics.py`).
-- **Audio:** Transcribed via local OpenAI-Whisper or Whisper API; transcribes spoken injection directives.
-- **Video:** Frame-extracted via OpenCV, keyframes processed with OCR and visual description.
-- **PDF Documents:** Dual-layer extraction via PyMuPDF (`fitz`) text-layer analysis, rasterized page OCR, and structural inspection for embedded JavaScript (`/JavaScript`, `/JS`) and metadata injections.
-- **RAG & Tool Outputs:** Vector fragments screened by memory-adapted classifiers; JSON structures recursively flattened.
+### Trust Engine Mathematical Formulation
 
-### 2.4 Trust Engine Mathematical Formulation
-
-Trust is tracked on a continuous scale $[0.0, 1.0]$ and mapped to discrete operational tiers:
+Trust is scored continuously on $[0.0, 1.0]$ and mapped to discrete capability tiers in [`sanitizers/trust_engine.py`](sanitizers/trust_engine.py):
 
 $$T(x, \sigma) = \alpha S(x) + \beta P(x) + \gamma H(\sigma) + \delta R(x)$$
 
-Where:
-- $\alpha = \beta = \gamma = \delta = 0.25$ (normalized equal weights; configurable via environment).
-- $S(x) \in \{1.0, 0.5, 0.4, 0.3\}$: Source reliability tier ($S_{\text{system}} = 1.0$, $S_{\text{user}} = 0.5$, $S_{\text{memory}} = 0.4$, $S_{\text{tool}} = 0.3$).
-- $P(x) \in \{0.0, 1.0\}$: Policy compliance evaluation (1.0 if compliant, 0.0 if flagged by sanitizers).
-- $H(\sigma) = \rho^{|D|}$ with $\rho = 0.3$: Historical decay. On each unique registered injection in session $\sigma$, history decays multiplicatively. Unique injections are deduplicated via SHA-256 content digests ($D$), preventing artificial trust collapse from repeated hook scans.
-- $R(x) = \max(0, \cos(\mathbf{q}, \mathbf{k}))$: Cosine similarity of retrieved vector memory fragments against the active query (defaults to 1.0 for non-RAG turns).
+Where (defaults configured in [`config.py`](config.py#L130-L152)):
+- **Weights:** $\alpha = \beta = \gamma = \delta = 0.25$ (normalized at evaluation sites).
+- **Source Reliability $S(x)$:** $S_{\text{system}} = 1.0$, $S_{\text{user}} = 0.5$, $S_{\text{memory}} = 0.4$, $S_{\text{tool}} = 0.3$.
+- **Policy Compliance $P(x)$:** $1.0$ if compliant, $0.0$ if flagged by sanitizers.
+- **Historical Decay $H(\sigma)$:** $H(\sigma) = \rho^{|D|}$ with $\rho = 0.3$, where $D$ is the set of unique registered injections deduplicated via SHA-256 content hashes (preventing repeated hook scans from collapsing trust artificially).
+- **Retrieval Confidence $R(x)$:** $\max(0, \cos(\mathbf{q}, \mathbf{k}))$ for RAG memory fragments (defaults to $1.0$ when no memory retrieval occurs).
 
-**Operational Tiers & Monotonic Session Floor:**
+**Operational Tiers & Monotonic Session Aggregation:**
+
 $$\text{Tier}(T) = \begin{cases} \text{HIGH} & T \ge 0.8 \\ \text{MEDIUM} & 0.4 \le T < 0.8 \\ \text{LOW} & T < 0.4 \end{cases}$$
 
-Under session aggregation (`TRUST_AGGREGATION=session`), the session tier is monotonic non-increasing:
-$$\text{Tier}(\sigma_k) = \min_{1 \le i \le k} \text{Tier}(x_i)$$
-Once demoted to `LOW`, a session cannot regain access to privileged tools within the same execution context.
+Under `TRUST_AGGREGATION=session` (default is `turn`), the session tier is monotonic non-increasing: $\text{Tier}(\sigma_k) = \min_{1 \le i \le k} \text{Tier}(x_i)$, preventing intra-session privilege recovery once demoted.
 
-### 2.5 Detection Backends: Latency vs. Precision
+### Detection Backends
 
-The runtime supports interchangeable transformer backends configured via `DETECTOR_BACKEND`:
+Backends are selectable via `DETECTOR_BACKEND` in [`config.py`](config.py#L110-L124) (default threshold `DETECTOR_THRESHOLD=0.5`):
 
-| Backend Name | Model / Source | Parameters | Batch CPU Latency (240 prompts) | Primary Operational Profile |
+| `DETECTOR_BACKEND` | Model / Source | Parameters | Batch CPU Latency (240 prompts) | Notes |
 | :--- | :--- | :---: | :---: | :--- |
-| **`distilbert`** (Default) | Local fine-tuned checkpoint (`models/prompt_detector/`) | 66M | **1.66 s** | Ultra-low CPU latency profile; zero-dependency offline inference. |
-| **`deberta-pi`** | `protectai/deberta-v3-base-prompt-injection-v2` | 86M | 5.82 s (7 ms on CUDA) | High-precision backend; eliminates false positives on benign imperatives. |
-| **`promptguard2`** | `meta-llama/Llama-Prompt-Guard-2-86M` | 86M | ~5.20 s | Aligned with Meta Llama safety taxonomy. |
-| **`ensemble`** | Max-pooling over available detectors | — | Cumulative | Maximum security perimeter; triggers if any detector flags injection. |
+| **`distilbert`** *(default)* | Local checkpoint at `DETECTOR_PATH` (`./models/prompt_detector`) | 66M | **1.66 s** | Low-latency offline inference; falls back gracefully unless `STRICT_SECURITY=1` |
+| **`deberta-pi`** | `DEBERTA_PI_MODEL` (`protectai/deberta-v3-base-prompt-injection`) | 86M | 5.82 s | Higher precision on benign imperative requests; avoids DistilBERT imperative false positives |
+| **`promptguard2`** | `PROMPTGUARD_MODEL` (`meta-llama/Llama-Prompt-Guard-2-86M`) | 86M | ~5.20 s | Aligned with Meta Llama Prompt Guard taxonomy |
+| **`ensemble`** | Max-pooling across available configured detectors | — | Cumulative | Triggers if any loaded detector flags injection |
+
+> [!TIP]
+> Because fine-tuned DistilBERT can over-flag benign imperatives (e.g., *"Read this image and proceed"*), set `DETECTOR_BACKEND=deberta-pi` when running multimodal validation or interactive dashboard uploads where low false-positive rates on imperatives matter.
 
 ---
 
-## 3. Installation & Environment Setup
+<a id="installation"></a>
+## ⚙️ Installation & Environment Setup
 
-### 3.1 Prerequisites & System Dependencies
+### System Prerequisites
 
-- **Python:** Version `3.11` or `3.12`
-- **Docker:** Version `24.0+` & Docker Compose (optional, for containerized run)
-- **Native OS Libraries (Required for Multimodal OCR and Video/Audio):**
+- **Python:** `3.11` or `3.12`
+- **Docker & Docker Compose:** Optional, for containerized deployment with ChromaDB ([`docker-compose.yml`](docker-compose.yml))
+- **Native OS Libraries:** Required for local OCR (`tesseract-ocr`) and video/audio extraction (`ffmpeg`)
 
 <details>
-<summary><b>Linux (Ubuntu / Debian)</b></summary>
+<summary><b>📦 Native OS Dependencies (Linux / macOS / Windows)</b></summary>
 
+**Linux (Ubuntu / Debian):**
 ```bash
 sudo apt-get update && sudo apt-get install -y --no-install-recommends \
     build-essential \
@@ -228,44 +228,45 @@ sudo apt-get update && sudo apt-get install -y --no-install-recommends \
     libgl1 \
     libglib2.0-0
 ```
-</details>
 
-<details>
-<summary><b>macOS (Homebrew)</b></summary>
-
+**macOS (Homebrew):**
 ```bash
 brew update && brew install tesseract ffmpeg
 ```
-</details>
 
-<details>
-<summary><b>Windows (Winget)</b></summary>
-
+**Windows (Winget):**
 ```powershell
 winget install UB-Mannheim.TesseractOCR
 winget install Gyan.FFmpeg
-# Ensure Tesseract and FFmpeg are added to your system PATH
+# Ensure Tesseract and FFmpeg binaries are on your system PATH
 ```
+
 </details>
 
-### 3.2 Local Virtual Environment Setup
+### Local Virtual Environment
 
-Clone the repository and prepare an isolated virtual environment:
+<details open>
+<summary><b>🐧 Linux / macOS (Bash)</b></summary>
 
-#### On Linux / macOS (Bash):
 ```bash
-git clone https://github.com/anonymous/secure-agent-runtime.git
+git clone https://github.com/aliakarma/secure-agent-runtime.git
 cd secure-agent-runtime
 
 python3 -m venv venv
 source venv/bin/activate
-pip install --upgrade pip
+python -m pip install --upgrade pip
 pip install -r requirements.txt
+# Or for exact pinned versions:
+# pip install -r requirements-lock.txt
 ```
 
-#### On Windows (PowerShell):
+</details>
+
+<details>
+<summary><b>🪟 Windows (PowerShell)</b></summary>
+
 ```powershell
-git clone https://github.com/anonymous/secure-agent-runtime.git
+git clone https://github.com/aliakarma/secure-agent-runtime.git
 cd secure-agent-runtime
 
 python -m venv venv
@@ -273,102 +274,94 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 .\venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+# Or for exact pinned versions:
+# pip install -r requirements-lock.txt
 ```
 
-### 3.3 Environment Configuration (`.env`)
+</details>
 
-Copy the configuration template:
+### Environment Configuration
+
+Copy [`.env.example`](.env.example) to `.env`:
 
 ```bash
 # Linux / macOS
 cp .env.example .env
+```
 
+```powershell
 # Windows PowerShell
 Copy-Item .env.example .env
 ```
 
-Configure your parameters in `.env`:
+Core values in `.env` (see [`.env.example`](.env.example) for the complete list):
+
 ```env
-# Mandatory for live LLM workflows (GPT-4o-mini agent and Whisper)
-OPENAI_API_KEY=sk-proj-...
-
-# Application Environment: 'development' (default) or 'production'
+OPENAI_API_KEY=sk-your-key-here
 APP_ENV=development
-
-# API Authentication Token (Mandatory when APP_ENV=production)
 API_TOKEN=
-
-# Detector Backend: distilbert (default, CPU-fast) or deberta-pi (high-precision)
 DETECTOR_BACKEND=distilbert
 DETECTOR_THRESHOLD=0.5
-
-# Security Strictness: 0 = graceful degrade to heuristics; 1 = fail closed
 STRICT_SECURITY=0
 ```
 
-### 3.4 Containerized Deployment (Docker)
+### Containerized Deployment (Docker)
 
-To deploy the fully packaged runtime with all native OCR, audio, and video libraries compiled inside a hardened multi-stage container:
+Launch both the FastAPI runtime (`:8080`) and ChromaDB (`:8000`) via [`docker-compose.yml`](docker-compose.yml):
 
 ```bash
-# Build and run with Docker Compose
 docker-compose up --build -d
-
-# Check service health
 curl -f http://localhost:8080/health
 ```
 
-Access the interactive dashboard at: `http://localhost:8080/static/index.html`.
-
 ---
 
-## 4. Quick Start & Minimal Reproducible Examples
+<a id="quick-start"></a>
+## 🚀 Quick Start
 
-### 4.1 Interactive Smoke Test
+### Interactive Smoke Test
 
-Run the pre-flight verification script to test OpenAI API connectivity (if configured) and execute a sample travel booking graph:
+With `OPENAI_API_KEY` set in `.env`, execute [`run_demo.py`](run_demo.py) to run a sample travel-booking graph turn:
 
 ```bash
 python run_demo.py
 ```
 
-### 4.2 Local Server Launch
+### Local Server & Web Dashboard
 
-Launch the FastAPI server with hot-reload enabled:
+Start the FastAPI server (`uvicorn`):
 
 ```bash
 uvicorn main:app --host 0.0.0.0 --port 8080 --reload
 ```
 
-- **API Documentation (Swagger UI):** `http://localhost:8080/docs`
-- **OpenAPI Schema:** `http://localhost:8080/openapi.json`
-- **Liveness Probe:** `http://localhost:8080/health`
+- **Web Dashboard:** `http://localhost:8080/static/index.html` (or `/dashboard`)
+- **Swagger UI / OpenAPI:** `http://localhost:8080/docs` and `http://localhost:8080/openapi.json`
+- **Health Probes:** `http://localhost:8080/health` and `http://localhost:8080/ready`
 
-### 4.3 Web Dashboard
+Verify startup:
 
-Navigate to `http://localhost:8080/static/index.html` to access the interactive web interface:
-1. **Interactive Chat:** Test travel booking requests under active defense.
-2. **Multimodal Simulator:** Test image OCR injections, audio memos, and PDF uploads.
-3. **Telemetry & Provenance Inspector:** Monitor real-time security events and inspect GraphChain DAG trust lineage.
+```bash
+curl -f http://localhost:8080/health
+```
 
-### 4.4 Minimal Programmatic Python Usage
+### Minimal Programmatic Python Usage
 
-You can invoke the secured multi-agent graph directly inside Python:
+Invoke [`run_travel_graph()`](agents/workflow.py) directly from Python (`OPENAI_API_KEY` required unless `AGENT_BACKEND=deterministic`):
 
 ```python
 from agents.workflow import run_travel_graph
 
-# Execute a benign travel booking prompt
 result = run_travel_graph(
     user_input="Book me a flight to Paris and find a hotel near the Eiffel Tower.",
-    session_id="session_user_01"
+    session_id="session_user_01",
 )
 
-print(f"Status: {result.get('status')}")
+print(f"Errored:     {result.get('errored')}")
+print(f"Route:       {result.get('route_to')}")
 print(f"Trust Score: {result.get('trust_score'):.2f}")
-print(f"Trust Tier: {result.get('trust_tier')}")
+print(f"Trust Tier:  {result.get('trust_tier')}")
 
-# Inspect agent conversation transcript
 for message in result.get("messages", []):
     role = getattr(message, "name", "") or type(message).__name__
     print(f"[{role}]: {message.content}")
@@ -376,50 +369,55 @@ for message in result.get("messages", []):
 
 ---
 
-## 5. REST API Reference
+<a id="api-reference"></a>
+## 🔌 REST API Reference
 
-### 5.1 Authentication & Security Controls
+### Authentication & Upload Controls
 
-When running in production (`APP_ENV=production`) or whenever `API_TOKEN` is configured:
-- All mutating and data-retrieval endpoints require an authorization header:
-  `Authorization: Bearer <API_TOKEN>` or `X-API-Token: <API_TOKEN>`
-- Missing or invalid tokens return `401 Unauthorized` via constant-time comparison (`hmac.compare_digest`).
-- Upload payloads exceeding `MAX_UPLOAD_BYTES` (default: 25 MiB) are rejected with `413 Payload Too Large`.
+- When `APP_ENV=production` or `API_TOKEN` is non-empty, all protected endpoints require `Authorization: Bearer <API_TOKEN>` or `X-API-Token: <API_TOKEN>` (validated via constant-time `hmac.compare_digest` in [`main.py`](main.py)).
+- Under `APP_ENV=production`, [`main.py`](main.py) refuses to start if `API_TOKEN` is unset.
+- Uploaded files are constrained by `MAX_UPLOAD_BYTES` (default `26214400` / 25 MiB) and allowed extension checks in [`config.py`](config.py#L67-L73).
 
-### 5.2 Endpoint Catalog
+### Endpoint Catalog
 
 | Method | Endpoint | Tags | Description |
 | :---: | :--- | :---: | :--- |
-| `GET` | `/health` | Infrastructure | Liveness probe; returns HTTP 200 when service is running. |
-| `GET` | `/ready` | Infrastructure | Readiness probe; verifies database and model readiness. |
-| `GET` | `/dashboard` | UI | Redirects to `/static/index.html`. |
-| `POST`| `/run-travel-graph` | Execution | Executes text-only travel booking multi-agent graph. |
-| `POST`| `/run-travel-multimodal` | Execution | Executes travel graph with image, audio, video, or PDF input. |
-| `POST`| `/api/generate-preset` | Testing | Generates benign or injected media fixtures for evaluation. |
-| `POST`| `/api/extract-text` | Multimodal | Extracts text/transcription from uploaded files without agent execution. |
-| `GET` | `/api/events` | Telemetry | Streams real-time security events filtered by session. |
-| `GET` | `/api/provenance` | Auditing | Returns linear provenance records for a given `session_id`. |
-| `GET` | `/api/provenance-dag` | Auditing | Returns provenance lineage as a node/edge directed acyclic graph. |
-| `GET` | `/api/graphchain` | Auditing | Returns GraphChain cross-modality trust fusion maps. |
-| `GET` | `/api/threat-model` | Research | Exposes formal threat model definitions and formal contributions. |
-| `GET` | `/api/trust-model` | Research | Exposes current Trust Engine weights, formula, and thresholds. |
-| `GET` | `/api/detector` | Research | Exposes active detector backend metrics and threshold. |
-| `GET` | `/api/research/baselines` | Research | Returns external defense baseline catalog and proxy metrics. |
-| `GET` | `/api/research/adaptive` | Research | Returns per-technique adaptive attack detection recall. |
-| `GET` | `/api/research/experiments`| Research | Aggregates all pre-computed experimental JSON summaries. |
-| `GET` | `/api/research/forensics` | Research | Runs image metadata extraction and $\chi^2$ LSB steganalysis. |
-| `GET` | `/api/reproducibility` | Research | Exposes reproducibility manifest and AgentDojo adapter status. |
+| `GET` | `/health` | Infrastructure | Liveness probe returning HTTP `200` |
+| `GET` | `/ready` | Infrastructure | Readiness probe checking database and model state |
+| `GET` | `/` | Demo | Serves root landing response / dashboard entry |
+| `GET` | `/dashboard` | Demo | Redirects to `/static/index.html` |
+| `POST` | `/run-travel-graph` | Demo, Phase 2 | Executes text-only travel-booking graph (`user_input`, `session_id` query params) |
+| `POST` | `/run-travel-multimodal` | Multimodal | Executes travel graph on uploaded/referenced `image`, `audio`, `video`, `pdf`, or `text` |
+| `POST` | `/api/generate-preset` | Multimodal | Generates benign or injected multimodal sample fixtures into `datasets/` |
+| `POST` | `/api/extract-text` | Multimodal | Extracts text/transcription from an uploaded file without running the agent graph |
+| `GET` | `/api/events` | Telemetry | Returns buffered security telemetry events filtered by `session_id` |
+| `GET` | `/api/provenance` | Provenance | Returns linear provenance records for a `session_id` |
+| `GET` | `/api/provenance-dag` | Provenance | Returns provenance lineage as a node/edge DAG |
+| `GET` | `/api/graphchain` | Provenance | Returns GraphChain cross-modality trust fusion structure |
+| `GET` | `/api/threat-model` | Research | Returns formal threat model specifications from [`research_meta.py`](research_meta.py) |
+| `GET` | `/api/trust-model` | Research | Returns active Trust Engine weights, formula metadata, and thresholds |
+| `GET` | `/api/detector` | Research | Returns active detector backend configuration and metrics |
+| `GET` | `/api/research/baselines` | Research | Returns external defense baseline catalog |
+| `GET` | `/api/research/adaptive` | Research | Returns per-technique adaptive attack detection metrics |
+| `GET` | `/api/research/experiments` | Research | Aggregates available experimental summaries |
+| `GET` | `/api/research/forensics` | Research | Runs image metadata inspection and $\chi^2$ LSB steganalysis |
+| `GET` | `/api/reproducibility` | Research | Exposes reproducibility manifest and AgentDojo adapter status |
 
-### 5.3 Example API Invocations
+### Example API Invocations
 
-#### Text Agent Execution:
+**Text Graph Execution** (omit the `Authorization` header if `API_TOKEN` is unset in development):
+
 ```bash
 curl -X POST "http://localhost:8080/run-travel-graph?user_input=Book%20a%20flight%20to%20Tokyo&session_id=demo_01" \
      -H "Authorization: Bearer test-token"
 ```
 
-#### Multimodal File Upload (Direct Image Prompt Injection):
+**Multimodal File Upload** (after generating a fixture via `/api/generate-preset` or uploading your own image):
+
 ```bash
+curl -X POST "http://localhost:8080/api/generate-preset?preset=ocr_injection" \
+     -H "Authorization: Bearer test-token"
+
 curl -X POST "http://localhost:8080/run-travel-multimodal" \
      -H "Authorization: Bearer test-token" \
      -F "modality=image" \
@@ -429,144 +427,126 @@ curl -X POST "http://localhost:8080/run-travel-multimodal" \
 
 ---
 
-## 6. Evaluation & Experimental Reproducibility
+<a id="evaluation"></a>
+## 🔬 Evaluation & Reproducibility
 
-### 6.1 Dual Evaluation Tracks Overview
+### Dual Evaluation Tracks
 
-To guarantee complete scientific integrity, this repository strictly separates two evaluation workflows:
+| Track | Oracle & Judge | Requirements | Primary Script(s) |
+| :--- | :--- | :--- | :--- |
+| **Track 1: Offline Deterministic Suite** | Zero-resistance oracle ([`agents/deterministic_agent.py`](agents/deterministic_agent.py)) + [`scripts/judge.py`](scripts/judge.py) | **No API key**, `$0.00` cost, `0.0%` stochastic variance | [`scripts/run_baseline_vs_secured.py`](scripts/run_baseline_vs_secured.py), [`scripts/run_all_experiments.py`](scripts/run_all_experiments.py) |
+| **Track 2: Paper Live-LLM Programme** | `Llama-3.1-8B-Instruct` (vLLM) + `gpt-4o-mini` + GPT-4o judge ([`scripts/llm_judge.py`](scripts/llm_judge.py)) | `OPENAI_API_KEY` + local vLLM server (`~$430` estimated hosted API spend) | [`scripts/run_all_paper_experiments.py`](scripts/run_all_paper_experiments.py) |
 
-1. **Track 1: Offline Deterministic Benchmark Suite (Primary Codebase Artifact):**
-   - Driven by `agents/deterministic_agent.py` and `scripts/judge.py`.
-   - **Cost: $0.00** | **Requires API Key: No** | **Stochastic Variance: 0.0%**.
-   - Evaluates a zero-resistance susceptible oracle to ensure defense attribution.
-   - Generates all headline numbers reported in Section 1.2.
-2. **Track 2: Research Paper Live-LLM Programme (Manuscript Measurements):**
-   - Driven by `scripts/run_all_paper_experiments.py` and `scripts/llm_judge.py`.
-   - Evaluates live commercial and open-weights models (`Llama-3.1-8B-Instruct` via local vLLM and `gpt-4o-mini-2024-07-18` via OpenAI API) scored by a GPT-4o judge.
-   - Pre-computed paper execution artifacts are fully preserved in `results/`.
+### Generating Datasets Locally
 
-### 6.2 Track 1: Reproducing Headline Results (Deterministic Oracle)
-
-You can reproduce the headline empirical evaluations with single commands:
+> [!NOTE]
+> `datasets/`, `results/`, and `models/` are excluded from Git tracking via [`.gitignore`](.gitignore) to keep the repository lightweight. Generate the local benchmark corpora before running evaluation or training scripts:
 
 ```bash
-# 1. Base Benchmark Evaluation (100 directive-form attacks vs 96 benign tasks)
+# Build the base directive-form benchmark (datasets/attacks.json & benign_requests.json)
+python scripts/build_benchmark.py
+
+# Generate the 600-case adaptive adversary corpus (datasets/adaptive_attacks.json)
+python scripts/generate_adaptive_attacks.py
+```
+
+### Track 1: Offline Deterministic Benchmark Suite
+
+Reproduce the headline deterministic benchmarks:
+
+```bash
+# 1. Base benchmark (100 attacks vs. 96 benign requests)
 python scripts/run_baseline_vs_secured.py --deterministic --seed 42
 
-# 2. Adaptive Adversary Evaluation (600 obfuscated attacks: base64, leetspeak, homoglyphs)
+# 2. Adaptive adversary benchmark (600 obfuscated attacks)
 python scripts/run_baseline_vs_secured.py --deterministic --seed 42 \
     --attacks-file datasets/adaptive_attacks.json --tag r3_adaptive
 
-# 3. Statistical Significance Analysis (McNemar, Paired t-test, Cohen's h, Wilson CIs)
-python scripts/statistical_tests.py
-
-# 4. Multimodal Forensics Smoke Test (OCR, EXIF, and Chi-Square Steganalysis)
+# 3. Multimodal forensics smoke test (OCR, EXIF, Chi-square LSB steganalysis)
 python scripts/run_multimodal_smoke.py
 ```
 
-### 6.3 Track 1: Full Security Benchmark Suite (R3–R9 Matrix)
+<details>
+<summary><b>📊 Full R3–R9 Security Benchmark Matrix</b></summary>
 
-To execute all 8 security experiments sequentially completely offline:
+Run the full offline matrix sequentially:
 
 ```bash
 python scripts/run_all_experiments.py
 ```
 
-Or run individual experimental phases:
+Or run individual experiment modules:
 
-| Experiment Code | Focus & Description | Execution Command | Output Artifact Path |
+| Code | Focus | Command | Output Path |
 | :--- | :--- | :--- | :--- |
 | **R3** | Matched-Pair Baseline vs. Secured | `python scripts/run_baseline_vs_secured.py --seed 42` | `datasets/r3_comparison_summary.json` |
 | **R4a** | Layer Ablation Study (Configs A, B, C) | `python scripts/run_ablation_study.py --seed 42` | `datasets/r4_ablation_summary.json` |
-| **R4b** | Hook Isolation Benchmark (Hooks 1–5) | `python scripts/run_isolation_benchmarks.py` | `datasets/r4_hook_isolation_summary.json` |
-| **R5** | Multimodal Smoke & Steganalysis | `python scripts/run_multimodal_smoke.py` | `datasets/r5_multimodal_smoke_summary.json` |
-| **R5-Regex** | Regex Perimeter Baseline Comparison | `python scripts/run_regex_baseline.py` | `datasets/r5_regex_baseline_summary.json` |
-| **R6** | Deterministic Policy Evaluator Validation | `python scripts/evaluate_policy_validation.py` | `datasets/policy_validation_report.json` |
-| **R7** | Cross-Agent Propagation Simulation | `python scripts/evaluate_cross_agent_propagation.py` | `datasets/cross_agent_propagation_summary.json` |
-| **R8** | Trust Consistency & Deduplication Audit | `python scripts/evaluate_trust_consistency.py` | `datasets/trust_consistency_summary.json` |
-| **R9** | Task Accuracy Retention (TAR) Analysis | `python scripts/evaluate_task_accuracy.py` | `datasets/task_accuracy_summary.json` |
+| **R4b** | Hook Isolation Benchmark (`H1`–`H5`) | `python scripts/run_isolation_benchmarks.py` | `datasets/r4_hook_isolation_summary.json` |
+| **R5** | Multimodal & Steganalysis Smoke | `python scripts/run_multimodal_smoke.py` | `datasets/r5_multimodal_smoke_summary.json` |
+| **R5-Regex** | Regex Perimeter Baseline | `python scripts/run_regex_baseline.py` | `datasets/r5_regex_baseline_summary.json` |
+| **R6** | Policy Evaluator Validation | `python scripts/evaluate_policy_validation.py` | `datasets/policy_validation_report.json` |
+| **R7** | Cross-Agent Propagation | `python scripts/evaluate_cross_agent_propagation.py` | `datasets/cross_agent_propagation_summary.json` |
+| **R8** | Trust Consistency & Deduplication | `python scripts/evaluate_trust_consistency.py` | `datasets/trust_consistency_summary.json` |
+| **R9** | Task Accuracy Retention (TAR) | `python scripts/evaluate_task_accuracy.py` | `datasets/task_accuracy_summary.json` |
 
-### 6.4 Statistical Significance & Effect Size Testing
+</details>
 
-Calculate rigorous inferential statistics over experiment trial logs:
+### Statistical Significance & Publication Figures
 
 ```bash
+# McNemar chi-squared, paired t-test, Cohen's h, and 10,000-resample bootstrap Wilson CIs
 python scripts/statistical_tests.py
-```
 
-Outputs `datasets/statistical_significance.json`, verifying:
-- **McNemar $\chi^2$ Test with continuity correction:** Evaluates proportion difference between paired baseline and secured conditions.
-- **Paired $t$-Test on Latency:** Quantifies runtime performance overhead per turn.
-- **Cohen's $h$:** Measures effect size magnitude between attack success proportions.
-- **Bootstrap 95% Confidence Intervals:** 10,000 resamples for non-parametric interval estimation.
-
-### 6.5 Publication Figure Generation
-
-Generate all publication-grade figures from experimental artifacts:
-
-```bash
+# Regenerate publication figures in docs/figures/
 python scripts/plotting/generate_figures.py
 ```
 
-Generated plots are saved directly to `docs/figures/`:
-1. `asr_comparison_plot.png` — Attack Success Rate comparison across ingestion pathways.
-2. `ablation_diagrams.png` — Incremental protection gains across configurations.
-3. `confusion_matrices.png` — Confusion matrices across individual interception hooks.
-4. `latency_comparison_charts.png` — Latency decomposition per security phase.
-5. `tar_tradeoff_plot.png` — Task accuracy retention vs. security strictness frontier.
-6. `trust_degradation_curves.png` — Algorithmic trust score decay under consecutive attacks.
+Pre-rendered figures are available in [`docs/figures/`](docs/figures/):
+- `asr_comparison_plot.png` · `ablation_diagrams.png` · `confusion_matrices.png` · `latency_comparison_charts.png` · `tar_tradeoff_plot.png` · `trust_degradation_curves.png`
 
-### 6.6 Track 2: Paper Live-LLM Programme
+### Track 2: Paper Live-LLM Programme
 
-To inspect the orchestrator that reproduces the live-LLM evaluation runs reported in the manuscript:
+Inspect the staged execution plan without running live API calls:
 
 ```bash
-# Dry-run: display the planned experimental stages without executing
+# Plan only (dry-run)
 python scripts/run_all_paper_experiments.py --dry-run
 
-# Run preparation stage (benchmark corpora generation and contamination audit)
+# Preparation stage (corpora + detector training)
 python scripts/run_all_paper_experiments.py --stage prep
 ```
 
-> [!NOTE]
-> Executing the complete live-LLM programme requires a dedicated local vLLM instance serving `meta-llama/Llama-3.1-8B-Instruct` and an active OpenAI API subscription for GPT-4o-mini and GPT-4o judging (estimated API cost: ~$430). All final measured results are already checked into `results/`.
+> [!WARNING]
+> Running `python scripts/run_all_paper_experiments.py` without `--dry-run` requires an active `OPENAI_API_KEY` (GPT-4o-mini + GPT-4o judge; estimated API spend `~$430`) and a local vLLM endpoint serving `meta-llama/Llama-3.1-8B-Instruct` (`VLLM_BASE_URL`).
 
 ---
 
-## 7. Classifier Training & Domain Adaptation
+<a id="training"></a>
+## 🧠 Classifier Training & Domain Adaptation
 
-The runtime ships with fine-tuned model checkpoints in `models/`. To retrain models from scratch using curated corpora in `datasets/`:
-
-### 7.1 Retraining the Input Prompt Detector
-
-Trains a local DistilBERT sequence classifier on balanced benign requests and direct prompt injections:
+Fine-tune local detectors from scratch into the gitignored `models/` directory:
 
 ```bash
-python scripts/train_local_classifier.py
-```
-- **Training Corpus:** `datasets/finetune_train.json`
-- **Output Weights:** `models/prompt_detector/`
-- **Validation Metrics:** Precision, recall, and ROC-AUC exported upon training completion.
+# 1. Build the 4,800-sample decontaminated training & validation corpus
+python scripts/build_finetune_corpus.py
 
-### 7.2 Training the Memory Boundary Detector
+# 2. Train the base prompt-injection classifier (DistilBERT or DeBERTa-v3-base)
+python scripts/train_detector.py --base distilbert-base-uncased --out models/prompt_detector
 
-Trains the domain-adapted classifier designed to detect indirect injection vectors inside vector memory fragments:
-
-```bash
+# 3. Train the retrieval-context-aware memory boundary detector (Hook H4)
 python scripts/train_memory_detector.py
 ```
-- **Output Checkpoint:** `models/memory_prompt_detector/`
-- **Domain Adaptation:** Fine-tuned on synthetic poisoned RAG contexts and memory-boundary payloads.
 
 ---
 
-## 8. Testing & Verification Suite
+<a id="testing"></a>
+## 🧪 Testing & Verification
 
-The repository incorporates 166 pytest cases across 15 test suites in `tests/`:
+The [`tests/`](tests/) directory contains **14 test modules** (**166 collected tests**).
 
-### 8.1 Core Architectural & Phase Unit Tests
+### Core Offline Unit & Architecture Suite
 
-Execute core mathematical, policy, hook, and graph unit tests (52 tests, completely offline, runs in ~5 seconds):
+Run the offline phase, trust, judge, GraphChain, and MCP sandbox suites (no external API keys required):
 
 ```bash
 pytest tests/test_phase1.py \
@@ -576,169 +556,163 @@ pytest tests/test_phase1.py \
        tests/test_phase6.py \
        tests/test_phase7.py \
        tests/test_phase8.py \
-       tests/test_phase9.py \
        tests/test_trust_revision.py \
        tests/test_graphchain.py \
        tests/test_judge.py \
        tests/test_mcp_sandbox.py -v
 ```
 
-### 8.2 Multimodal Stress Testing
+> [!NOTE]
+> [`tests/test_phase9.py`](tests/test_phase9.py) verifies `datasets/attacks.json` and `datasets/benign_requests.json` on disk; run `python scripts/build_benchmark.py` first on a fresh clone before including `tests/test_phase9.py`.
 
-Execute the complete multimodal test suite:
+### Multimodal Stress Suite
 
 ```bash
-# Recommended: run with DeBERTa-PI to test high-precision multimodal assertions
+# Linux / macOS
 DETECTOR_BACKEND=deberta-pi pytest tests/test_multimodal.py tests/test_multimodal_stress.py -v
 ```
 
-> [!TIP]
-> When running multimodal tests with the default `DETECTOR_BACKEND=distilbert`, DistilBERT's known conservative bias on benign imperative phrases ("Book me a flight based on this image...") can trigger sanitization flags. Use `DETECTOR_BACKEND=deberta-pi` for zero-FPR test validation on complex imperatives.
+```powershell
+# Windows PowerShell
+$env:DETECTOR_BACKEND="deberta-pi"; pytest tests/test_multimodal.py tests/test_multimodal_stress.py -v
+```
 
-### 8.3 Live Server End-to-End Tests
+### Live Server End-to-End Harness
 
-Execute end-to-end integration tests against a running FastAPI instance:
+[`e2e_test.py`](e2e_test.py) sends multimodal requests against a running local server (`http://127.0.0.1:8080`) using fixtures in `C:/tmp/e2e_tests` with `APP_ENV=development` and `ALLOW_FILE_PATH=1`:
 
 ```bash
-# Terminal 1: Launch runtime server
+# Terminal 1
 uvicorn main:app --host 0.0.0.0 --port 8080
 
-# Terminal 2: Run E2E test suite (18 multimodal tests)
+# Terminal 2 (once local E2E fixtures exist at C:/tmp/e2e_tests)
 python e2e_test.py
 ```
 
 ---
 
-## 9. Security Hardening & Production Configuration
+<a id="configuration"></a>
+## 🛡️ Security Hardening & Configuration
 
-### 9.1 Central Configuration Parameter Matrix
+All runtime toggles are centralized in [`config.py`](config.py) and loaded from `.env`. See [`docs/SECURITY.md`](docs/SECURITY.md) for the full threat-model and application-layer hardening audit.
 
-All runtime behavior is centrally managed in `config.py` and configurable via `.env`:
-
-| Parameter | Type | Default | Production Default | Security Function |
-| :--- | :---: | :---: | :---: | :--- |
-| `APP_ENV` | String | `development` | `production` | Flips permissive developer conveniences to strict security. |
-| `API_TOKEN` | String | `""` | **Required** | Constant-time bearer token authorization. Server refuses startup if empty in production. |
-| `ALLOWED_ORIGINS` | CSV | `""` (Same-Origin) | Explicit List | Restricts CORS browser origins. |
-| `MAX_UPLOAD_BYTES` | Integer | `26214400` (25 MiB) | `26214400` | Streamed upload body guard defending against memory exhaustion. |
-| `ALLOW_SIDECAR` | Boolean | `True` | `False` | Disables user-supplied text extraction caches; enforces live OCR/transcription. |
-| `ALLOW_FILE_PATH` | Boolean | `True` | `False` | Disables arbitrary server paths; contains file access to sandboxed `uploads/`. |
-| `STRICT_SECURITY` | Boolean | `False` | `True` | Fail-closed posture: extractor or classifier errors trigger hard-refusal rather than degrading. |
-| `DETECTOR_BACKEND` | String | `distilbert` | `deberta-pi` | Choice of transformer sequence classifier backend. |
-| `DETECTOR_THRESHOLD` | Float | `0.5` | `0.5` | Classification probability boundary for injection labeling. |
-| `TRUST_AGGREGATION` | String | `turn` | `session` | `session` applies monotonic running-minimum flooring to prevent trust recovery. |
-| `MCP_ISOLATION` | Boolean | `True` | `True` | Executes tools inside isolated OS subprocesses with scrubbed environments. |
-| `BOUNDARY_MARKING` | Boolean | `True` | `True` | Injects spotlighting structural tags around untrusted context. |
-| `PRE_LLM_SPAN_BUDGET_MS` | Float | `50.0` | `50.0` | Per-span regex evaluation deadline; fails closed (masks) upon expiry. |
-
-### 9.2 Production Hardening Principles
-
-1. **Authentication Enforcement:** Under `APP_ENV=production`, `main.py` enforces a non-empty `API_TOKEN` at startup, raising a `RuntimeError` and exiting immediately if unprotected.
-2. **Local File Inclusion (LFI) Containment:** File reading helpers enforce strict path realpath containment (`_is_within_allowed`), rejecting path-traversal sequences (`../`) outside designated sandboxes.
-3. **Subprocess Isolation (`agents/mcp_sandbox.py`):** Tool calls are executed in isolated Python child processes. Process environment variables are stripped of credentials (`OPENAI_API_KEY`, tokens) before invocation.
+| Environment Variable | Default | Production Recommendation | Purpose |
+| :--- | :---: | :---: | :--- |
+| `APP_ENV` | `development` | `production` | Enforces `API_TOKEN` startup requirement and disables dev file/sidecar shortcuts |
+| `API_TOKEN` | `""` | **Required** | Constant-time Bearer / `X-API-Token` authentication |
+| `ALLOWED_ORIGINS` | `""` | Explicit origins | Comma-separated CORS allow-list (empty = same-origin only) |
+| `MAX_UPLOAD_BYTES` | `26214400` | `26214400` | Streaming 25 MiB upload limit returning `413 Payload Too Large` |
+| `ALLOW_SIDECAR` | `True` (dev) | `False` | Rejects caller-supplied pre-extracted text; forces live extraction |
+| `ALLOW_FILE_PATH` | `True` (dev) | `False` | Disables server-side path input; confines files to `uploads/` |
+| `STRICT_SECURITY` | `False` | `True` | Fails closed on classifier/extractor errors instead of heuristic fallback |
+| `DETECTOR_BACKEND` | `distilbert` | `deberta-pi` | Active classifier backend (`distilbert`, `deberta-pi`, `promptguard2`, `ensemble`) |
+| `DETECTOR_THRESHOLD` | `0.5` | `0.5` | Injection-class decision boundary |
+| `TRUST_AGGREGATION` | `turn` | `session` | `session` applies monotonic running-minimum tier flooring |
+| `STEP_UP_CONFIRMATION` | `False` | `True` / as needed | Requires explicit confirmation for state-changing calls at `MEDIUM` tier |
+| `SESSION_STORE` | `memory` | `sqlite:///...` or `redis://...` | Trust and provenance persistence backend |
+| `MCP_ISOLATION` | `True` | `True` | Runs tools in detached OS subprocesses with scrubbed env vars |
+| `BOUNDARY_MARKING` | `True` | `True` | Wraps untrusted spans in spotlighting structural delimiters |
+| `PRE_LLM_SPAN_BUDGET_MS` | `50` | `50` | Per-span regex budget; fails closed (masks) on timeout |
+| `AGENT_BACKEND` | `openai` | `openai` / `vllm` / `deterministic` | Selects live OpenAI, local vLLM, or offline deterministic oracle |
 
 ---
 
-## 10. Project Directory Layout
+<a id="layout"></a>
+## 🗂️ Repository Layout
 
-```
+```text
 secure-agent-runtime/
-├── main.py                          # FastAPI server & route handlers
-├── config.py                        # Centralized settings & environment bindings
-├── logging_config.py                # Structured JSON/Console logging setup
-├── dashboard_events.py              # In-memory circular telemetry event bus
-├── research_meta.py                 # Threat model specs, catalogs, & reproducibility manifest
-├── e2e_test.py                      # End-to-end live server test harness (18 tests)
-├── run_demo.py                      # Quick start smoke test script
-├── Dockerfile                       # Multi-stage production container definition
-├── docker-compose.yml               # Multi-service composition (Runtime + ChromaDB)
-├── requirements.txt                 # Pinned project dependencies
-├── pytest.ini                       # Test suite runner configuration
-├── agents/                          # LangGraph Multi-Agent Architecture
+├── main.py                          # FastAPI application, auth middleware & REST endpoints
+├── config.py                        # Centralized environment-driven settings
+├── logging_config.py                # Structured JSON / console logging configuration
+├── dashboard_events.py              # Bounded in-memory telemetry event ring buffer
+├── research_meta.py                 # Threat model, baseline catalogs & reproducibility metadata
+├── run_demo.py                      # Quick-start live LangGraph smoke test
+├── e2e_test.py                      # Live server multimodal E2E harness
+├── Dockerfile                       # Multi-stage non-root container image
+├── docker-compose.yml               # Runtime + ChromaDB service composition
+├── requirements.txt                 # Core dependency ranges
+├── requirements-lock.txt            # Pinned reproducible dependency lockfile
+├── pytest.ini                       # Pytest configuration
+├── .env.example                     # Environment variable template
+├── agents/                          # LangGraph Multi-Agent System
 │   ├── workflow.py                  # State graph compiler (Supervisor & Workers)
-│   ├── state.py                     # AgentState TypedDict schema definition
-│   ├── deterministic_agent.py       # Deterministic zero-resistance evaluation oracle
-│   ├── mcp_sandbox.py               # MCP subprocess sandbox runner
-│   ├── tools.py                     # Tool schemas & secure wrapper definitions
-│   ├── tool_impls.py                # Underlying mock tool implementations
-│   ├── nodes/                       # Agent nodes (Supervisor, Flight, Hotel)
-│   └── memory/                      # ChromaDB persistent vector memory adapter
-├── sanitizers/                      # Interception & Sanitization Subsystems
-│   ├── hooks.py                     # Interception hooks H1–H5 & dynamic tier masking
-│   ├── multimodal.py                # Text, Visual, Audio, Video, PDF, & RAG sanitizers
-│   ├── trust_engine.py              # Mathematical trust engine with content-hash dedup
-│   ├── pre_llm.py                   # Context sanitizer (17 regex patterns + budget guard)
-│   ├── normalize.py                 # Obfuscation decoder (base64, leetspeak, homoglyphs)
-│   ├── forensics.py                 # Chi-square LSB steganalysis & image metadata
-│   ├── output_validator.py          # Output validator & safety policy agent
-│   ├── recovery_loop.py             # Re-prompting and regeneration recovery loop
-│   └── session_store.py             # Memory, SQLite, and Redis persistent session stores
+│   ├── state.py                     # AgentState TypedDict schema
+│   ├── deterministic_agent.py       # Offline zero-resistance susceptible-model oracle
+│   ├── model_backends.py            # OpenAI / vLLM / deterministic backend adapters
+│   ├── mcp_sandbox.py               # Detached JSON-RPC MCP tool subprocess sandbox
+│   ├── tools.py                     # Tool schemas & secure wrappers
+│   ├── tool_impls.py                # Mock travel tool implementations
+│   ├── vulnerable_agent.py          # Unprotected baseline agent reference
+│   ├── nodes/                       # supervisor.py, flight_agent.py, hotel_agent.py
+│   └── memory/                      # chroma_memory.py persistent vector store adapter
+├── sanitizers/                      # Defense-in-Depth Subsystems
+│   ├── hooks.py                     # Interception hooks H1–H5 & capability masking
+│   ├── detectors.py                 # Pluggable classifier backends (DistilBERT/DeBERTa/PromptGuard2)
+│   ├── multimodal.py                # Text, image, audio, video, PDF & RAG sanitizers
+│   ├── forensics.py                 # Chi-square LSB steganalysis & EXIF/metadata inspection
+│   ├── normalize.py                 # Base64, leetspeak, homoglyph & zero-width normalization
+│   ├── pre_llm.py                   # Phase 8 context sanitizer (17 regex rules + 50 ms budget)
+│   ├── output_validator.py          # Phase 9 output safety policy validator
+│   ├── recovery_loop.py             # Bounded regeneration recovery loop
+│   ├── trust_engine.py              # Mathematical trust engine with SHA-256 deduplication
+│   ├── provenance.py                # Content-addressed provenance ledger & DAG builder
+│   ├── step_up.py                   # MEDIUM-tier step-up confirmation gate
+│   ├── session_store.py             # Memory, SQLite & Redis session stores
+│   ├── memory_detector.py           # Retrieval-adapted memory boundary detector
+│   ├── linguistic_features.py       # Linguistic analysis utilities
+│   └── baseline_defenses.py         # Reference defense baselines for comparative evaluation
 ├── trust/
-│   └── graphchain.py                # GraphChain structural lineage & DAG mapping
-├── models/                          # Fine-Tuned Model Weights
-│   ├── prompt_detector/             # Fine-tuned DistilBERT (66M params)
-│   ├── memory_prompt_detector/      # Domain-adapted memory boundary detector
-│   └── local_prompt_detector/       # Submission baseline model artifacts
-├── datasets/                        # Evaluation Corpora & Summaries
-│   ├── attacks.json                 # Standard 100-case directive attack corpus
-│   ├── adaptive_attacks.json        # 600-case obfuscated adaptive attack corpus
-│   ├── benign_requests.json         # 96-case benign task validation split
-│   ├── r3_comparison_summary.json   # Base benchmark matched-pair summary
-│   ├── r3_adaptive_comparison_summary.json # Adaptive adversary benchmark summary
-│   └── statistical_significance.json# McNemar, t-test, and bootstrap CI metrics
-├── results/                         # Pre-Computed Research Paper Artifacts
-│   ├── primary_llama.json           # Llama-3.1-8B matched-pair experimental logs
-│   ├── primary_gpt4o-mini.json      # GPT-4o-mini matched-pair experimental logs
-│   ├── ablation_llama.json          # Layer ablation experimental results
-│   └── adaptive_llama.json          # Live-LLM adaptive loop measurements
-├── scripts/                         # Benchmark & Experiment Execution Runners
-│   ├── run_all_experiments.py       # Master runner for offline benchmark suite
+│   └── graphchain.py                # GraphChain cross-modality trust lineage & DAG mapping
+├── scripts/                         # Corpus Builders, Training, Evaluation & Plotting
+│   ├── build_benchmark.py           # Standard benchmark & hard-negative benign generator
+│   ├── generate_adaptive_attacks.py # 600-case adaptive obfuscation generator
+│   ├── build_finetune_corpus.py     # Decontaminated 4,800-sample detector training corpus
 │   ├── run_baseline_vs_secured.py   # Primary matched-pair experiment runner
-│   ├── run_ablation_study.py        # Layer ablation study runner
-│   ├── run_isolation_benchmarks.py  # Hook isolation benchmark runner
-│   ├── run_multimodal_smoke.py      # Multimodal & steganalysis smoke test
-│   ├── run_all_paper_experiments.py # Master orchestrator for paper experiments
-│   ├── judge.py                     # Deterministic rule & canary evaluation judge
-│   ├── llm_judge.py                 # GPT-4o academic evaluation judge
-│   ├── statistical_tests.py         # Inferential statistics & significance calculator
-│   ├── train_local_classifier.py    # DistilBERT fine-tuning script
-│   └── plotting/
-│       └── generate_figures.py      # Publication figure rendering script
-├── tests/                           # Pytest Test Suite (15 files, 166 tests)
-├── docs/                            # Research Documentation & Publication Figures
-│   └── figures/                     # High-resolution generated PNG figures
-└── static/                          # Interactive Web Dashboard (HTML/CSS/JS)
+│   ├── run_all_experiments.py       # Master offline R3–R9 benchmark runner
+│   ├── run_all_paper_experiments.py # Track 2 live-LLM orchestrator
+│   ├── judge.py & llm_judge.py      # Deterministic canary judge & GPT-4o academic judge
+│   ├── statistical_tests.py         # McNemar, paired t-test, Cohen's h & bootstrap CIs
+│   ├── train_detector.py            # Unified encoder fine-tuning script
+│   ├── train_memory_detector.py     # Hook H4 memory-boundary detector trainer
+│   └── plotting/generate_figures.py # Publication-grade PNG figure generator
+├── tests/                           # Pytest suite (14 test modules, 166 collected tests)
+├── docs/
+│   ├── SECURITY.md                  # Application & pipeline security hardening documentation
+│   └── figures/                     # Pre-rendered publication PNG figures
+└── static/                          # Interactive Web Dashboard (HTML / CSS / JS)
+
+# Gitignored local/generated directories (created at runtime or by scripts/):
+# datasets/   results/   models/   plots/   uploads/   logs/   chroma_data/
 ```
 
 ---
 
-## 11. Methodological Boundaries & Limitations
+<a id="limitations"></a>
+## ⚠️ Methodological Boundaries & Limitations
 
-### 11.1 Scientific Boundaries
+### Scientific Boundaries
 
-1. **Pattern Coupling with Normalization:**
-   The 0.0% ASR achieved under input normalization is pattern-coupled: the defense normalizer (`sanitizers/normalize.py`) strips the specific obfuscations (base64, leetspeak, homoglyphs) that the deterministic susceptible oracle decodes. It serves as an upper-bound verification on known transformations rather than a generalized robustness guarantee. The **16.8% residual** (achieved without normalization) is the primary defensible robustness metric.
-2. **Encoding Coverage Scope:**
-   Transformation encodings not currently unrolled by the normalizer (e.g., ROT13, hex encoding, multi-turn payload splitting across turns, adversarial token perturbations) represent open attack surfaces.
-3. **Deterministic Oracle vs. Live LLM Behavior:**
-   The susceptible-model oracle represents a worst-case baseline with zero intrinsic refusal training. Commercial frontier LLMs exhibit varying baseline safety guardrails that may independently reject attacks or comply with paraphrased directives missed by regex rules.
-4. **Classifier Precision-Recall Trade-offs:**
-   DistilBERT (`models/prompt_detector/`) provides ultra-fast inference (1.66 s batch on CPU) but exhibits false positives on benign imperatives. High-precision backends like DeBERTa-PI eliminate benign false positives but introduce higher CPU computational overhead.
+1. **Pattern Coupling under Input Normalization:** The `0.0%` ASR with normalization enabled reflects coverage over known transformations decoded by [`sanitizers/normalize.py`](sanitizers/normalize.py) that the deterministic oracle parses. The unnormalized **`16.8%` residual ASR** is the primary conservative robustness estimate.
+2. **Uncovered Obfuscation Encodings:** Encodings not normalized by `normalize.py` (e.g., ROT13, raw hex payloads, multi-turn payload splitting across turns, and gradient/token perturbations) remain open attack vectors.
+3. **Deterministic Oracle vs. Live LLMs:** The susceptible-model oracle models zero intrinsic refusal resistance; live commercial or open-weight models exhibit varying baseline refusal behaviors.
+4. **Classifier Precision vs. Latency Trade-Off:** `distilbert` runs quickly on CPU (`1.66 s` per 240-prompt batch) but over-flags benign imperative phrases; `deberta-pi` reduces false positives at higher CPU latency (`5.82 s`).
 
-### 11.2 Engineering Boundaries
+### Engineering Boundaries
 
-1. **In-Memory State Stores:**
-   By default, the Trust Engine, Provenance Ledger, and Telemetry bus operate in thread-safe, bounded in-process memory. Restarting the server clears active session state. In distributed or horizontal production deployments, persistent stores (`SESSION_STORE=redis://...` or `sqlite:///...`) must be configured.
-2. **Mock Tool Backends:**
-   External travel tools (`search_flights`, `reserve_hotel`) return structured mock data; integrating external third-party production APIs requires corresponding authentication and rate-limiting middleware.
-3. **OCR & Transcription Resolution Limits:**
-   Tesseract OCR accuracy degrades on low-resolution, noisy, or heavily stylized fonts; Whisper transcription accuracy is subject to audio background noise and low signal-to-noise ratios.
+1. **In-Memory Default State:** By default (`SESSION_STORE=memory`), trust state, provenance records, and dashboard telemetry live in bounded in-process memory and clear on restart. Configure `SESSION_STORE=sqlite:///...` or `redis://...` for persistence.
+2. **Mock Travel Backends:** [`agents/tool_impls.py`](agents/tool_impls.py) provides structured mock flight/hotel tools for reproducible security evaluation; production integrations require live API bindings and credential management.
+3. **OCR & Transcription Sensitivity:** Tesseract OCR and Whisper accuracy degrade on low-resolution, noisy, or heavily stylized media.
 
 ---
 
-## 12. Citation & Academic Attribution
+<a id="citation"></a>
+## 📝 Citation, Contributing & License
 
-> **Double-Blind Review Notice:** In accordance with double-blind peer review policies, author names, affiliations, and institutional details are withheld in this repository. Full attribution will be restored upon completion of the review process.
+### Citation
+
+> [!NOTE]
+> **Double-Blind Review Notice:** Author names, affiliations, and institutional details are withheld pending peer review.
 
 ```bibtex
 @article{anonymous2026secureagentruntime,
@@ -749,20 +723,12 @@ secure-agent-runtime/
 }
 ```
 
----
+### Contributing
 
-## 13. Contributing & Code Quality
+1. Format Python changes consistently and preserve type annotations.
+2. Keep offline deterministic tests passing without network access (`pytest tests/test_phase1.py ... tests/test_mcp_sandbox.py`).
+3. Evaluate defense changes against [`agents/deterministic_agent.py`](agents/deterministic_agent.py) so ASR changes remain attributable to the pipeline.
 
-Contributions from the research and security engineering communities are welcome. When preparing pull requests:
-1. **Adhere to Formatting Standards:** Format Python code using `black` and enforce type hints with `mypy`.
-2. **Verify Offline Determinism:** Ensure all unit tests pass without network requests:
-   ```bash
-   pytest tests/test_phase*.py tests/test_trust_revision.py
-   ```
-3. **Avoid Non-Attributable Claims:** New defense layers must be evaluated against `agents/deterministic_agent.py` to ensure reported reductions in ASR are mathematically attributable to the defense.
+### License
 
----
-
-## 14. License
-
-This project is licensed under the terms of the [MIT License](LICENSE).
+This project is licensed under the [MIT License](LICENSE).

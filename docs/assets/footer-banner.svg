@@ -1,0 +1,26 @@
+<svg width="1200" height="100" viewBox="0 0 1200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fBg" x1="0" y1="0" x2="1200" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0B1020"/>
+    </linearGradient>
+    <linearGradient id="fLine" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#22D3EE" stop-opacity="0.8"/>
+      <stop offset="70%" stop-color="#10B981" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="100" rx="14" fill="url(#fBg)" stroke="#1E293B" stroke-width="1.2"/>
+  <rect x="0" y="0" width="1200" height="2" fill="url(#fLine)"/>
+  <circle cx="0" cy="1" r="3" fill="#34D399">
+    <animate attributeName="cx" values="40;1160;40" dur="7s" repeatCount="indefinite"/>
+  </circle>
+  <text x="600" y="44" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#F1F5F9">
+    Secure Agent Runtime — Multi-Layer Orchestration Defense for LangGraph
+  </text>
+  <text x="600" y="69" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" fill="#94A3B8">
+    MIT Licensed · Offline Deterministic Benchmarks · Subprocess MCP Isolation
+  </text>
+</svg>

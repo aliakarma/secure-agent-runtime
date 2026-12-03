@@ -1,0 +1,138 @@
+<svg width="1200" height="300" viewBox="0 0 1200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0B1324"/>
+    </linearGradient>
+
+    <radialGradient id="glowLeft" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(170 150) rotate(90) scale(180 220)">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowRight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1040 90) rotate(90) scale(160 220)">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="shieldGrad" x1="115" y1="78" x2="215" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="55%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+
+    <linearGradient id="titleGrad" x1="270" y1="90" x2="980" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="65%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+
+    <linearGradient id="accentLine" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#22D3EE" stop-opacity="0.8"/>
+      <stop offset="70%" stop-color="#10B981" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </linearGradient>
+
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="1" stroke-opacity="0.65"/>
+    </pattern>
+
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1200" height="300" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Canvas & subtle cyber grid -->
+    <rect width="1200" height="300" fill="url(#bgGrad)"/>
+    <rect width="1200" height="300" fill="url(#grid)"/>
+    <rect width="1200" height="300" fill="url(#glowLeft)"/>
+    <rect width="1200" height="300" fill="url(#glowRight)"/>
+
+    <!-- Top & bottom accent hairlines -->
+    <rect x="0" y="0" width="1200" height="2.5" fill="url(#accentLine)"/>
+    <rect x="0" y="297.5" width="1200" height="2.5" fill="url(#accentLine)"/>
+
+    <!-- Animated data trace along top-right circuit -->
+    <path id="tracePath" d="M 255 62 L 1140 62" stroke="#1E293B" stroke-width="1.5"/>
+    <circle r="3" fill="#22D3EE">
+      <animateMotion dur="3.6s" repeatCount="indefinite" path="M 255 62 L 1140 62"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="3.6s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Animated orbital rings around Shield -->
+    <g transform="translate(150, 146)">
+      <circle r="76" stroke="#22D3EE" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="8 8">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="62" stroke="#10B981" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 10">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="12s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="54" fill="#0F172A" fill-opacity="0.88" stroke="#334155" stroke-width="1.5"/>
+      <!-- Pulsing outer aura -->
+      <circle r="54" stroke="#22D3EE" stroke-width="2" fill="none">
+        <animate attributeName="r" values="54;72;54" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="stroke-opacity" values="0.5;0;0.5" dur="3s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Shield Vector Icon -->
+    <path d="M150 96 L194 114 V149 C194 176 175 198 150 207 C125 198 106 176 106 149 V114 Z"
+          fill="#0B1324" stroke="url(#shieldGrad)" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M150 107 L184 121 V148 C184 169 169 187 150 195 C131 187 116 169 116 148 V121 Z"
+          fill="url(#shieldGrad)" fill-opacity="0.15"/>
+    <!-- Animated lock/check core -->
+    <path d="M136 149 L146 159 L166 136" stroke="#34D399" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+      <animate attributeName="stroke-opacity" values="0.75;1;0.75" dur="2.4s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Live Status Pill -->
+    <rect x="260" y="47" width="232" height="28" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1.2"/>
+    <circle cx="278" cy="61" r="4.5" fill="#10B981">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="291" y="65" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#94A3B8">
+      LANGGRAPH SECURITY RUNTIME
+    </text>
+
+    <!-- Main Title -->
+    <text x="260" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="0.5" fill="url(#titleGrad)">
+      Secure Agent Runtime
+    </text>
+
+    <!-- Subtitle -->
+    <text x="260" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#94A3B8">
+      Orchestration-Level Defense-in-Depth &amp; Dynamic Trust Evaluation for Multi-Agent LLMs
+    </text>
+
+    <!-- 4 Crisp Metric Pills -->
+    <!-- Pill 1 -->
+    <rect x="260" y="196" width="206" height="54" rx="10" fill="#111827" fill-opacity="0.9" stroke="#1F2937" stroke-width="1.2"/>
+    <rect x="260" y="196" width="4" height="54" rx="2" fill="#10B981"/>
+    <text x="276" y="217" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#94A3B8">STANDARD ASR</text>
+    <text x="276" y="238" font-family="ui-monospace, monospace" font-size="15" font-weight="700" fill="#34D399">74.0% → 0.0%</text>
+
+    <!-- Pill 2 -->
+    <rect x="480" y="196" width="228" height="54" rx="10" fill="#111827" fill-opacity="0.9" stroke="#1F2937" stroke-width="1.2"/>
+    <rect x="480" y="196" width="4" height="54" rx="2" fill="#22D3EE"/>
+    <text x="496" y="217" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#94A3B8">ADAPTIVE ASR (CONSERVATIVE)</text>
+    <text x="496" y="238" font-family="ui-monospace, monospace" font-size="15" font-weight="700" fill="#38BDF8">60.0% → 16.8%</text>
+
+    <!-- Pill 3 -->
+    <rect x="722" y="196" width="202" height="54" rx="10" fill="#111827" fill-opacity="0.9" stroke="#1F2937" stroke-width="1.2"/>
+    <rect x="722" y="196" width="4" height="54" rx="2" fill="#A78BFA"/>
+    <text x="738" y="217" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#94A3B8">UTILITY &amp; PRECISION</text>
+    <text x="738" y="238" font-family="ui-monospace, monospace" font-size="15" font-weight="700" fill="#C4B5FD">100% TAR · 0% FPR</text>
+
+    <!-- Pill 4 -->
+    <rect x="938" y="196" width="212" height="54" rx="10" fill="#111827" fill-opacity="0.9" stroke="#1F2937" stroke-width="1.2"/>
+    <rect x="938" y="196" width="4" height="54" rx="2" fill="#F59E0B"/>
+    <text x="954" y="217" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#94A3B8">ISOLATION &amp; CHECKPOINTS</text>
+    <text x="954" y="238" font-family="ui-monospace, monospace" font-size="15" font-weight="700" fill="#FBBF24">H1–H5 · MCP Sandbox</text>
+
+    <!-- Outer border -->
+    <rect x="0.75" y="0.75" width="1198.5" height="298.5" rx="17.5" stroke="#1E293B" stroke-width="1.5"/>
+  </g>
+</svg>
